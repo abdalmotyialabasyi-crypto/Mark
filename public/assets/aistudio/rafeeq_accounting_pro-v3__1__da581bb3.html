@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>النظام المحاسبي الميداني — رفيق المندوب وجرد الصندوق والعهدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f4c81;
+    --primary-2: #1d4ed8;
+    --primary-soft: #e0f2fe;
+    --success: #166534;
+    --success-soft: #dcfce7;
+    --danger: #991b1b;
+    --danger-soft: #fee2e2;
+    --warning: #92400e;
+    --warning-soft: #fef3c7;
+    --purple: #5b21b6;
+    --purple-soft: #ede9fe;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --font-main: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: var(--font-main) !important;
+    font-variant-numeric: lining-nums;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15.5px;
+    line-height: 1.55;
+    padding-bottom: 44px;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    unicode-bidi: isolate;
+  }
+
+  .topbar {
+    background: linear-gradient(135deg, #0b3954 0%, #0f4c81 55%, #1e3a8a 100%);
+    color: #fff;
+    padding: 13px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.18);
+  }
+
+  .topbar-row {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .app-title {
+    font-size: 18.5px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .app-sub {
+    font-size: 12.5px;
+    opacity: 0.92;
+    margin-top: 2px;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .badge-offline {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 820px) {
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .kpi-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 19.5px; font-weight: 700; margin-top: 4px; }
+  .kpi-note { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  .c-pos { color: var(--success); }
+  .c-neg { color: var(--danger); }
+  .c-warn { color: var(--warning); }
+  .c-pri { color: var(--primary); }
+  .c-pur { color: var(--purple); }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .form-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14.5px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.99); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-soft { background: var(--primary-soft); color: var(--primary); border: 1px solid #bae6fd; }
+  .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .type-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 720px) {
+    .type-toggle { grid-template-columns: repeat(4, 1fr); }
+  }
+  .type-chip {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .type-chip.active-credit { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+  .type-chip.active-debit { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .type-chip.active-expense { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+  .type-chip.active-settle { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+  .command-bar {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .command-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .quick-cmds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .report-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .rtab {
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .rtab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: #fff;
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    text-align: right;
+    padding: 10px;
+    border-bottom: 1.5px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #eef2f6;
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.selected-row { background: #f0f9ff; }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-pending { background: var(--warning-soft); color: var(--warning); }
+  .pill-settled { background: var(--success-soft); color: var(--success); }
+  .pill-credit { background: var(--success-soft); color: var(--success); }
+  .pill-debit { background: var(--danger-soft); color: var(--danger); }
+  .pill-expense { background: var(--warning-soft); color: var(--warning); }
+  .pill-settle { background: var(--primary-soft); color: var(--primary); }
+
+  .hint-box {
+    background: var(--primary-soft);
+    border: 1px solid #bae6fd;
+    color: var(--primary);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .recon-banner {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .recon-ok {
+    background: var(--success-soft);
+    border-color: #86efac;
+    color: var(--success);
+  }
+  .recon-diff {
+    background: var(--warning-soft);
+    border-color: #fcd34d;
+    color: var(--warning);
+  }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (min-width: 820px) {
+    .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  }
+  .calc-screen {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: left;
+    margin-bottom: 10px;
+    min-height: 54px;
+    overflow-x: auto;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .calc-key {
+    padding: 13px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    cursor: pointer;
+  }
+  .calc-key.op { background: var(--primary-soft); color: var(--primary); }
+  .calc-key.eq { background: var(--success); color: #fff; }
+  .calc-key.clr { background: var(--danger-soft); color: var(--danger); }
+
+  .toast {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    z-index: 70;
+    display: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+  .toast.show { display: block; }
+
+  .sub-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 780px) {
+    .sub-kpi-strip { grid-template-columns: repeat(4, 1fr); }
+  }
+  .mini-stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .mini-stat span { font-size: 12px; color: var(--muted); display: block; }
+  .mini-stat strong { font-size: 15.5px; }
+
+  #printArea { display: none; }
+  @media print {
+    body { background: #fff !important; padding: 0 !important; font-size: 12.5px !important; }
+    .topbar, .container, .modal-backdrop, .toast { display: none !important; }
+    #printArea { display: block !important; padding: 12px; direction: rtl; }
+    .print-header {
+      border-bottom: 2px solid #0f4c81;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .print-title { font-size: 19px; font-weight: 700; color: #0f4c81; }
+    .print-meta { font-size: 12px; color: #444; }
+    .print-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .print-kpi { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; background: #f8fafc; }
+    .print-kpi div:first-child { font-size: 11px; color: #555; }
+    .print-kpi div:last-child { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+    table { border: 1px solid #cbd5e1; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div>
+      <h1 class="app-title">النظام المحاسبي الميداني — رفيق المندوب وجرد الصندوق والعهدة</h1>
+      <div class="app-sub">إدارة التحصيل النقدي، العهدة، المصاريف الميدانية، حسابات العملاء، تسوية الصندوق، وتصدير CSV و JSON وطباعة A4</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-soft btn-sm" onclick="openCalc()">آلة حاسبة</button>
+      <button class="btn btn-success btn-sm" onclick="preparePrintReport('active_view')">طباعة A4</button>
+      <button class="btn btn-outline btn-sm" onclick="exportCSV()">تصدير CSV</button>
+      <button class="btn btn-outline btn-sm" onclick="resetToInventory0312()">استعادة 03/12/2026</button>
+      <span id="autoBackupStatus" class="badge-offline">حفظ تلقائي نشط</span>
+    </div>
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<main class="container">
+  <!-- 1. مؤشرات جرد الصندوق والعهدة والمطابقة المحاسبية -->
+  <section class="card">
+    <div class="card-title">
+      <span>لوحة المؤشرات المحاسبية وجرد العهدة</span>
+      <span id="lastSavedLabel" style="font-size:12.5px; color:var(--muted);">مرجع الجرد: 03/12/2026</span>
+    </div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div id="reconBanner" class="recon-banner" style="margin-top:12px; margin-bottom:0;"></div>
+  </section>
+
+  <!-- 2. مركز الأوامر السريعة وتسجيل الحركات المحاسبية -->
+  <section class="card">
+    <div class="card-title">
+      <span id="formHeadingText">مركز الأوامر وتسجيل القيود المحاسبية</span>
+      <span id="formModeBadge" class="pill pill-credit">قبض عميل (دائن / معلق)</span>
+    </div>
+
+    <!-- شريط البحث السريع في جميع الأوامر وتنفيذها -->
+    <div class="command-bar">
+      <div class="command-title">
+        <span>البحث السريع في جميع الأوامر وتنفيذها</span>
+        <span id="cmdMatchCount" style="font-size:12px; color:var(--primary); font-weight:700;"></span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="text" id="quickCmdInput" oninput="filterCommandCatalog()" placeholder="ابحث في كل الأوامر أو اكتب أمراً مباشراً (مثال: طباعة، مصروف بنزين 15000 رداع، قبض الشفاء 50000، توريد 100000، حاسبة، csv)..." style="flex:1; min-width:240px;" onkeydown="handleQuickCmdKey(event)" />
+        <button type="button" class="btn btn-purple" onclick="executeSearchOrCommand()">تنفيذ الأمر</button>
+        <button type="button" class="btn btn-outline" onclick="clearCommandSearch()">مسح البحث</button>
+      </div>
+      <div id="quickCmdsList" class="quick-cmds"></div>
+    </div>
+
+    <!-- اختيار نوع القيد -->
+    <div class="type-toggle">
+      <button type="button" class="type-chip active-credit" data-type="client_credit" onclick="setTxType('client_credit')">
+        قبض عميل (دائن / معلق)
+      </button>
+      <button type="button" class="type-chip" data-type="client_debit" onclick="setTxType('client_debit')">
+        فاتورة / مديونية عميل
+      </button>
+      <button type="button" class="type-chip" data-type="expense" onclick="setTxType('expense')">
+        مصروف ميداني من العهدة
+      </button>
+      <button type="button" class="type-chip" data-type="hq_settle" onclick="setTxType('hq_settle')">
+        توريد / تسوية للصندوق الرئيسي
+      </button>
+    </div>
+
+    <div id="typeHint" class="hint-box"></div>
+
+    <form id="txForm" onsubmit="saveTransaction(event)">
+      <input type="hidden" id="editTxId" value="" />
+      <input type="hidden" id="txType" value="client_credit" />
+
+      <div class="form-grid cols-4">
+        <div>
+          <label for="txDate">التاريخ</label>
+          <input type="date" id="txDate" required />
+        </div>
+        <div>
+          <label for="txAmount">المبلغ</label>
+          <input type="number" id="txAmount" step="any" min="0.01" placeholder="0.00" required />
+        </div>
+        <div>
+          <label for="txRef">رقم السند / الحوالة / المرجع</label>
+          <input type="text" id="txRef" placeholder="مثال: سند 104 أو حوالة الحجي" />
+        </div>
+        <div>
+          <label for="txChannel">قناة التحصيل / الصرف</label>
+          <select id="txChannel">
+            <option value="نقد ميداني (عهدة)">نقد ميداني (عهدة)</option>
+            <option value="صرافة الحجي">صرافة الحجي</option>
+            <option value="محفظة / تحويل">محفظة / تحويل</option>
+            <option value="شيك / إيداع">شيك / إيداع</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="clientFields" class="form-grid cols-3" style="margin-top: 12px;">
+        <div>
+          <label for="txClientSelect">العميل (ضمن بند العملاء)</label>
+          <select id="txClientSelect" onchange="onClientSelectChange()"></select>
+        </div>
+        <div id="newClientNameWrap">
+          <label for="txNewClientName">اسم العميل الجديد (إذا لم يكن مدرجاً)</label>
+          <input type="text" id="txNewClientName" placeholder="اكتب اسم الصيدلية أو العميل" />
+        </div>
+        <div>
+          <label for="txRouteArea">الخط / المنطقة</label>
+          <select id="txRouteArea">
+            <option value="">تلقائي من العميل / ميداني</option>
+            <option value="صنعاء">صنعاء</option>
+            <option value="ذمار">ذمار</option>
+            <option value="معبر">معبر</option>
+            <option value="رداع">رداع</option>
+            <option value="البيضاء">البيضاء</option>
+            <option value="إب">إب</option>
+            <option value="ميداني">ميداني</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="expenseFields" class="form-grid cols-3" style="margin-top: 12px; display: none;">
+        <div>
+          <label for="txExpenseCat">بند المصروف الميداني</label>
+          <select id="txExpenseCat">
+            <option value="بنزين">بنزين</option>
+            <option value="أجور حمالة">أجور حمالة</option>
+            <option value="تغيير زيت وصيانة">تغيير زيت وصيانة</option>
+            <option value="نقل وحوالات">نقل وحوالات</option>
+            <option value="مصاريف مطابقة">مصاريف مطابقة</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label for="txExpenseArea">الخط / المنطقة للمصروف</label>
+          <select id="txExpenseArea">
+            <option value="ميداني">ميداني</option>
+            <option value="صنعاء">صنعاء</option>
+            <option value="ذمار">ذمار</option>
+            <option value="معبر">معبر</option>
+            <option value="رداع">رداع</option>
+            <option value="البيضاء">البيضاء</option>
+            <option value="إب">إب</option>
+          </select>
+        </div>
+        <div>
+          <label for="txExpenseRoute">البيان / تفصيل المصروف</label>
+          <input type="text" id="txExpenseRoute" placeholder="مثال: تعبئة بترول، أجور حمالة، مطابقة..." />
+        </div>
+      </div>
+
+      <div class="form-grid cols-2" style="margin-top: 12px;">
+        <div id="statusWrap">
+          <label for="txStatus">حالة القيد / السند</label>
+          <select id="txStatus">
+            <option value="pending">معلّق (تحت التسوية مع الصندوق الرئيسي)</option>
+            <option value="settled">مسوّى / مرحّل للصندوق الرئيسي</option>
+          </select>
+        </div>
+        <div>
+          <label for="txNotes">ملاحظات / بيان محاسبي</label>
+          <input type="text" id="txNotes" placeholder="تفاصيل إضافية أو اسم المستلم أو رقم الإيصال..." />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="saveTxBtn" class="btn btn-primary">حفظ القيد</button>
+        <button type="button" class="btn btn-soft" onclick="fillAmountFromCalc()">إدراج ناتج الحاسبة</button>
+        <button type="button" class="btn btn-outline" onclick="cancelEditOrReset()">تفريغ الحقول</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. مركز التقارير المحاسبية والمطابقة والنسخ الاحتياطي -->
+  <section class="card">
+    <div class="card-title">
+      <span>مركز التقارير المحاسبية والمطابقة</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-success btn-sm" onclick="preparePrintReport('active_view')">طباعة التقرير الحالي A4</button>
+        <button class="btn btn-warning btn-sm" onclick="preparePrintReport('pending')">طباعة السندات المعلّقة</button>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">تصدير CSV</button>
+        <button class="btn btn-soft btn-sm" onclick="shareWhatsAppSummary()">مشاركة واتساب</button>
+      </div>
+    </div>
+
+    <div class="report-tabs">
+      <button type="button" class="rtab active" data-rtab="all_tx" onclick="switchReportTab('all_tx')">سجل القيود واليومية</button>
+      <button type="button" class="rtab" data-rtab="expenses" onclick="switchReportTab('expenses')">تقرير المصاريف والتحليل</button>
+      <button type="button" class="rtab" data-rtab="clients" onclick="switchReportTab('clients')">أرصدة العملاء وكشوف الحساب</button>
+      <button type="button" class="rtab" data-rtab="pending_settle" onclick="switchReportTab('pending_settle')">مطابقة وتسوية الصندوق</button>
+      <button type="button" class="rtab" data-rtab="backup_trash" onclick="switchReportTab('backup_trash')">النسخ JSON وواتساب والمهملات</button>
+    </div>
+
+    <div id="subKpiStrip" class="sub-kpi-strip"></div>
+
+    <!-- تبويب 1: سجل القيود -->
+    <div id="rtab-all_tx" class="rtab-panel">
+      <div class="form-grid cols-4" style="margin-bottom: 12px;">
+        <div>
+          <label for="filterType">تصفية حسب النوع</label>
+          <select id="filterType" onchange="renderAllReports()">
+            <option value="all">كل القيود</option>
+            <option value="client_credit">قبض عميل (دائن / سند قبض)</option>
+            <option value="client_debit">مديونية / فاتورة عميل</option>
+            <option value="expense">مصروف ميداني</option>
+            <option value="hq_settle">توريد / تسوية للصندوق الرئيسي</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterStatus">تصفية حسب الحالة</label>
+          <select id="filterStatus" onchange="renderAllReports()">
+            <option value="all">كل الحالات</option>
+            <option value="pending">معلّق</option>
+            <option value="settled">مسوّى</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterTxArea">تصفية حسب الخط / المنطقة</label>
+          <select id="filterTxArea" onchange="renderAllReports()">
+            <option value="all">كل الخطوط والمناطق</option>
+            <option value="صنعاء">صنعاء</option>
+            <option value="ذمار">ذمار</option>
+            <option value="معبر">معبر</option>
+            <option value="رداع">رداع</option>
+            <option value="البيضاء">البيضاء</option>
+            <option value="إب">إب</option>
+            <option value="ميداني">ميداني</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterSearch">بحث سريع في السجل</label>
+          <input type="text" id="filterSearch" oninput="renderAllReports()" placeholder="اسم عميل، رقم سند، قناة، بيان..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>التاريخ</th>
+              <th>النوع</th>
+              <th>العميل / البند</th>
+              <th>الخط / القناة</th>
+              <th>المرجع</th>
+              <th>المبلغ</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- تبويب 2: تقرير المصاريف والتحليل -->
+    <div id="rtab-expenses" class="rtab-panel" style="display:none;">
+      <div class="form-grid cols-2" style="margin-bottom: 12px;">
+        <div>
+          <label for="filterExpArea">تصفية المصاريف حسب الخط / المنطقة</label>
+          <select id="filterExpArea" onchange="renderExpensesReport()">
+            <option value="all">كل الخطوط والمناطق</option>
+            <option value="صنعاء">صنعاء</option>
+            <option value="ذمار">ذمار</option>
+            <option value="معبر">معبر</option>
+            <option value="رداع">رداع</option>
+            <option value="البيضاء">البيضاء</option>
+            <option value="إب">إب</option>
+            <option value="ميداني">ميداني</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterExpSearch">بحث في المصاريف</label>
+          <input type="text" id="filterExpSearch" oninput="renderExpensesReport()" placeholder="بنزين، حمالة، مطابقة، بيان..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>التاريخ</th>
+              <th>بند / بيان المصروف</th>
+              <th>الخط / المنطقة</th>
+              <th>المرجع</th>
+              <th>المبلغ</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="expensesTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>توزيع المصاريف حسب البند</th>
+                <th>عدد البنود</th>
+                <th>الإجمالي</th>
+                <th>النسبة</th>
+              </tr>
+            </thead>
+            <tbody id="expByCatBody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>توزيع المصاريف حسب الخط / المنطقة</th>
+                <th>عدد البنود</th>
+                <th>الإجمالي</th>
+                <th>النسبة</th>
+              </tr>
+            </thead>
+            <tbody id="expByAreaBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويب 3: أرصدة العملاء وكشوف الحساب -->
+    <div id="rtab-clients" class="rtab-panel" style="display:none;">
+      <div class="card-title" style="margin-top:4px;">
+        <span>أرصدة العملاء الدائنة والمدينة</span>
+        <button class="btn btn-soft btn-sm" onclick="openAddClientModal()">+ إضافة عميل</button>
+      </div>
+      <div class="form-grid cols-2" style="margin-bottom: 12px;">
+        <div>
+          <label for="filterClientArea">تصفية حسب الخط / المنطقة</label>
+          <select id="filterClientArea" onchange="renderClientsReport()">
+            <option value="all">كل الخطوط والمناطق</option>
+            <option value="صنعاء">صنعاء</option>
+            <option value="ذمار">ذمار</option>
+            <option value="معبر">معبر</option>
+            <option value="رداع">رداع</option>
+            <option value="البيضاء">البيضاء</option>
+            <option value="إب">إب</option>
+            <option value="ميداني">ميداني</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterClientSearch">بحث باسم العميل</label>
+          <input type="text" id="filterClientSearch" oninput="renderClientsReport()" placeholder="ابحث عن اسم عميل..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>العميل</th>
+              <th>المنطقة</th>
+              <th>إجمالي دائن (سندات قبض)</th>
+              <th>إجمالي مدين (فواتير)</th>
+              <th>صافي الرصيد</th>
+              <th>معلّق للتسوية</th>
+              <th>كشف / تعديل</th>
+            </tr>
+          </thead>
+          <tbody id="clientsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="clientStatementBox" style="display:none; margin-top:14px;">
+        <div class="card-title">
+          <span id="statementTitle">كشف حساب عميل</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" onclick="quickSetTypeAndFocusForSelectedClient()">+ تسجيل قيد للعميل</button>
+            <button class="btn btn-success btn-sm" onclick="preparePrintReport('client', selectedClientName)">طباعة كشف العميل A4</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>النوع</th>
+                <th>المرجع</th>
+                <th>البيان</th>
+                <th>المبلغ</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="clientStatementBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويب 4: مطابقة وتسوية الصندوق -->
+    <div id="rtab-pending_settle" class="rtab-panel" style="display:none;">
+      <div class="card-title" style="margin-top:0;">
+        <span>مطابقة الجرد الفعلي مع دفتري النظام</span>
+        <span style="font-size:12.5px; color:var(--muted);">يساعد على اكتشاف أي فرق بين النقد/العهدة الفعلية والرصيد الدفتري</span>
+      </div>
+      <div class="form-grid cols-3" style="margin-bottom: 12px;">
+        <div>
+          <label for="actualCashInput">إدخال النقد / العهدة الفعلية المحسوبة</label>
+          <input type="number" id="actualCashInput" step="any" oninput="renderReconciliation()" placeholder="مثال: 11250000" />
+        </div>
+        <div>
+          <label for="reconNoteInput">ملاحظة التسوية / المطابقة</label>
+          <input type="text" id="reconNoteInput" placeholder="مثال: مطابقة مع المحاسب / الصندوق" />
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <button type="button" class="btn btn-success" onclick="settleAllPending()">تسوية كافة السندات المعلّقة</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>العميل / البيان</th>
+              <th>الخط / المنطقة</th>
+              <th>المرجع</th>
+              <th>المبلغ</th>
+              <th>إجراء التسوية</th>
+            </tr>
+          </thead>
+          <tbody id="pendingSettleBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- تبويب 5: النسخ JSON وواتساب والمهملات -->
+    <div id="rtab-backup_trash" class="rtab-panel" style="display:none;">
+      <div class="btn-row" style="margin-bottom: 12px;">
+        <button class="btn btn-primary" onclick="exportJSON()">تصدير نسخة JSON</button>
+        <button class="btn btn-outline" onclick="exportCSV()">تصدير جدول CSV</button>
+        <label class="btn btn-soft" style="margin:0; cursor:pointer;">
+          استيراد نسخة JSON
+          <input type="file" accept=".json,application/json" onchange="importJSON(event)" style="display:none;" />
+        </label>
+        <button class="btn btn-success" onclick="shareWhatsAppSummary()">فتح واتساب وإرسال الملخص</button>
+        <button class="btn btn-outline" onclick="copyWhatsAppSummary()">نسخ ملخص واتساب</button>
+        <button class="btn btn-danger btn-sm" onclick="emptyTrash()">إفراغ سلة المهملات</button>
+      </div>
+
+      <textarea id="waSummaryPreview" rows="8" readonly style="background: var(--surface-2); font-size: 13.5px; margin-bottom: 12px;"></textarea>
+
+      <div class="card-title"><span>سلة المهملات</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>النوع</th>
+              <th>العميل / البيان</th>
+              <th>المبلغ</th>
+              <th>استعادة / حذف</th>
+            </tr>
+          </thead>
+          <tbody id="trashTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Calculator Modal -->
+<div id="calcModal" class="modal-backdrop" onclick="closeCalcOnBackdrop(event)">
+  <div class="modal-card">
+    <div class="card-title">
+      <span>آلة حاسبة محاسبية</span>
+      <button class="btn btn-outline btn-sm" onclick="closeCalc()">إغلاق</button>
+    </div>
+    <div id="calcScreen" class="calc-screen num">0</div>
+    <div class="calc-grid">
+      <button type="button" class="calc-key clr" onclick="calcClear()">C</button>
+      <button type="button" class="calc-key op" onclick="calcOp('/')">÷</button>
+      <button type="button" class="calc-key op" onclick="calcOp('*')">×</button>
+      <button type="button" class="calc-key op" onclick="calcBack()">⌫</button>
+
+      <button type="button" class="calc-key" onclick="calcNum('7')">7</button>
+      <button type="button" class="calc-key" onclick="calcNum('8')">8</button>
+      <button type="button" class="calc-key" onclick="calcNum('9')">9</button>
+      <button type="button" class="calc-key op" onclick="calcOp('-')">-</button>
+
+      <button type="button" class="calc-key" onclick="calcNum('4')">4</button>
+      <button type="button" class="calc-key" onclick="calcNum('5')">5</button>
+      <button type="button" class="calc-key" onclick="calcNum('6')">6</button>
+      <button type="button" class="calc-key op" onclick="calcOp('+')">+</button>
+
+      <button type="button" class="calc-key" onclick="calcNum('1')">1</button>
+      <button type="button" class="calc-key" onclick="calcNum('2')">2</button>
+      <button type="button" class="calc-key" onclick="calcNum('3')">3</button>
+      <button type="button" class="calc-key eq" onclick="calcEval()">=</button>
+
+      <button type="button" class="calc-key" style="grid-column: span 2;" onclick="calcNum('0')">0</button>
+      <button type="button" class="calc-key" onclick="calcNum('.')">.</button>
+      <button type="button" class="calc-key eq" onclick="useCalcResult()">اعتماد للمبلغ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Client Modal -->
+<div id="clientModal" class="modal-backdrop" onclick="closeClientModalOnBackdrop(event)">
+  <div class="modal-card">
+    <div class="card-title">
+      <span>إضافة عميل جديد في بند العملاء</span>
+      <button class="btn btn-outline btn-sm" onclick="closeClientModal()">إغلاق</button>
+    </div>
+    <label for="modalClientName">اسم العميل</label>
+    <input type="text" id="modalClientName" placeholder="مثال: صيدلية الشفاء" style="margin-bottom:10px;" />
+    <label for="modalClientArea">الخط / المنطقة</label>
+    <input type="text" id="modalClientArea" placeholder="مثال: صنعاء / ذمار / رداع / البيضاء" style="margin-bottom:12px;" />
+    <button type="button" class="btn btn-primary" style="width:100%;" onclick="addClientFromModal()">حفظ العميل</button>
+  </div>
+</div>
+
+<!-- Edit Client Modal -->
+<div id="editClientModal" class="modal-backdrop" onclick="closeEditClientModalOnBackdrop(event)">
+  <div class="modal-card">
+    <div class="card-title">
+      <span>تعديل بيانات العميل</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeEditClientModal()">إغلاق</button>
+    </div>
+    <input type="hidden" id="editClientOldName" value="" />
+    <label for="editClientName">اسم العميل</label>
+    <input type="text" id="editClientName" style="margin-bottom:10px;" />
+    <label for="editClientArea">الخط / المنطقة</label>
+    <input type="text" id="editClientArea" style="margin-bottom:12px;" />
+    <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveEditedClient()">حفظ التعديل</button>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+const STORAGE_KEY = 'rafeeq_accounting_pro_v1';
+const LEGACY_KEYS = ['rafeeq_unified_single_screen_v1'];
+
+const defaultState = {
+  clients: [
+  {
+    "id": "c_1",
+    "name": "د عادل",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_2",
+    "name": "د عادل الاندلس",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_3",
+    "name": "د صلاح الحريزي",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_4",
+    "name": "د رائد عليان",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_5",
+    "name": "نجم الجزيرة",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_6",
+    "name": "محلات ابو الخضر",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_7",
+    "name": "صيدلية المنير",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_8",
+    "name": "الشفاء دمبوس",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_9",
+    "name": "محلات نجيم",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_10",
+    "name": "خالد التعزي",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_11",
+    "name": "المخزن المركزي رداع",
+    "area": "رداع"
+  },
+  {
+    "id": "c_12",
+    "name": "صيدلية المجتمع",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_13",
+    "name": "د عائشة التبعي",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_14",
+    "name": "د نديم الحسني",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_15",
+    "name": "باوزير الصيدلية الاولى",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_16",
+    "name": "بدور الغابري",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_17",
+    "name": "ص مياس",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_18",
+    "name": "زندال",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_19",
+    "name": "القطريفي",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_20",
+    "name": "صالح هاجر",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_21",
+    "name": "محلات العامرية رداع",
+    "area": "رداع"
+  },
+  {
+    "id": "c_22",
+    "name": "مركز ابو الهيثم عفار",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_23",
+    "name": "اليمن السعيد",
+    "area": "ميداني"
+  },
+  {
+    "id": "c_24",
+    "name": "تخزينة بيد الفروي صندوق البيضاء",
+    "area": "البيضاء"
+  }
+],
+  transactions: [
+  {
+    "id": "t_0312_1",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د عادل",
+    "amount": 10000.0,
+    "ref": "جرد-03-12-1",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #1)"
+  },
+  {
+    "id": "t_0312_2",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د عادل الاندلس",
+    "amount": 125000.0,
+    "ref": "جرد-03-12-2",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #2)"
+  },
+  {
+    "id": "t_0312_3",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د عادل الاندلس",
+    "amount": 200000.0,
+    "ref": "جرد-03-12-3",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #3)"
+  },
+  {
+    "id": "t_0312_4",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د صلاح الحريزي",
+    "amount": 15000.0,
+    "ref": "جرد-03-12-4",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #4)"
+  },
+  {
+    "id": "t_0312_5",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د رائد عليان",
+    "amount": 160000.0,
+    "ref": "جرد-03-12-5",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #5)"
+  },
+  {
+    "id": "t_0312_6",
+    "date": "2026-12-03",
+    "type": "hq_settle",
+    "clientName": "فاتورة نقدية كمال هامر",
+    "amount": 150000.0,
+    "ref": "جرد-03-12-6",
+    "status": "settled",
+    "notes": "قناة توريد/حوالة في جرد 03/12/2026 (بند #6)"
+  },
+  {
+    "id": "t_0312_7",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "نجم الجزيرة",
+    "amount": 300000.0,
+    "ref": "جرد-03-12-7",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #7)"
+  },
+  {
+    "id": "t_0312_8",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "محلات ابو الخضر",
+    "amount": 670000.0,
+    "ref": "جرد-03-12-8",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #8)"
+  },
+  {
+    "id": "t_0312_9",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "صيدلية المنير",
+    "amount": 50000.0,
+    "ref": "جرد-03-12-9",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #9)"
+  },
+  {
+    "id": "t_0312_10",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "الشفاء دمبوس",
+    "amount": 45000.0,
+    "ref": "جرد-03-12-10",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #10)"
+  },
+  {
+    "id": "t_0312_11",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "محلات نجيم",
+    "amount": 150000.0,
+    "ref": "جرد-03-12-11",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #11)"
+  },
+  {
+    "id": "t_0312_12",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "خالد التعزي",
+    "amount": 130730.0,
+    "ref": "جرد-03-12-12",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #12)"
+  },
+  {
+    "id": "t_0312_13",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "المخزن المركزي رداع",
+    "amount": 100000.0,
+    "ref": "جرد-03-12-13",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #13)"
+  },
+  {
+    "id": "t_0312_14",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "صيدلية المجتمع",
+    "amount": 25000.0,
+    "ref": "جرد-03-12-14",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #14)"
+  },
+  {
+    "id": "t_0312_15",
+    "date": "2026-12-03",
+    "type": "hq_settle",
+    "clientName": "صرافة الحجي",
+    "amount": 443000.0,
+    "ref": "جرد-03-12-15",
+    "status": "settled",
+    "notes": "قناة توريد/حوالة في جرد 03/12/2026 (بند #15)"
+  },
+  {
+    "id": "t_0312_16",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د عائشة التبعي",
+    "amount": 50000.0,
+    "ref": "جرد-03-12-16",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #16)"
+  },
+  {
+    "id": "t_0312_17",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د نديم الحسني",
+    "amount": 10000.0,
+    "ref": "جرد-03-12-17",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #17)"
+  },
+  {
+    "id": "t_0312_18",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "باوزير الصيدلية الاولى",
+    "amount": 35000.0,
+    "ref": "جرد-03-12-18",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #18)"
+  },
+  {
+    "id": "t_0312_19",
+    "date": "2026-12-03",
+    "type": "hq_settle",
+    "clientName": "فاتورة نقدية الجلافز",
+    "amount": 102600.0,
+    "ref": "جرد-03-12-19",
+    "status": "settled",
+    "notes": "قناة توريد/حوالة في جرد 03/12/2026 (بند #19)"
+  },
+  {
+    "id": "t_0312_20",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "بدور الغابري",
+    "amount": 50000.0,
+    "ref": "جرد-03-12-20",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #20)"
+  },
+  {
+    "id": "t_0312_21",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "ص مياس",
+    "amount": 80000.0,
+    "ref": "جرد-03-12-21",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #21)"
+  },
+  {
+    "id": "t_0312_22",
+    "date": "2026-12-03",
+    "type": "hq_settle",
+    "clientName": "فلوسك",
+    "amount": 60000.0,
+    "ref": "جرد-03-12-22",
+    "status": "settled",
+    "notes": "قناة توريد/حوالة في جرد 03/12/2026 (بند #22)"
+  },
+  {
+    "id": "t_0312_23",
+    "date": "2026-12-03",
+    "type": "hq_settle",
+    "clientName": "جيب",
+    "amount": 90000.0,
+    "ref": "جرد-03-12-23",
+    "status": "settled",
+    "notes": "قناة توريد/حوالة في جرد 03/12/2026 (بند #23)"
+  },
+  {
+    "id": "t_0312_24",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "زندال",
+    "amount": 2000000.0,
+    "ref": "جرد-03-12-24",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #24)"
+  },
+  {
+    "id": "t_0312_25",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "القطريفي",
+    "amount": 9992000.0,
+    "ref": "جرد-03-12-25",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #25)"
+  },
+  {
+    "id": "t_0312_26",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "صالح هاجر",
+    "amount": 499300.0,
+    "ref": "جرد-03-12-26",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #26)"
+  },
+  {
+    "id": "t_0312_27",
+    "date": "2026-12-03",
+    "type": "expense",
+    "clientName": "مصاريف شهر 10+11",
+    "amount": 1669110.0,
+    "ref": "جرد-03-12-27",
+    "status": "settled",
+    "notes": "من جرد الصندوق 03/12/2026 (بند #27)"
+  },
+  {
+    "id": "t_0312_28",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "محلات العامرية رداع",
+    "amount": 361000.0,
+    "ref": "جرد-03-12-28",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #28)"
+  },
+  {
+    "id": "t_0312_29",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "مركز ابو الهيثم عفار",
+    "amount": 20000.0,
+    "ref": "جرد-03-12-29",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #29)"
+  },
+  {
+    "id": "t_0312_30",
+    "date": "2026-12-03",
+    "type": "hq_settle",
+    "clientName": "نقدية",
+    "amount": 96000.0,
+    "ref": "جرد-03-12-30",
+    "status": "settled",
+    "notes": "قناة توريد/حوالة في جرد 03/12/2026 (بند #30)"
+  },
+  {
+    "id": "t_0312_31",
+    "date": "2026-12-03",
+    "type": "expense",
+    "clientName": "بترول البيضاء",
+    "amount": 28500.0,
+    "ref": "جرد-03-12-31",
+    "status": "settled",
+    "notes": "من جرد الصندوق 03/12/2026 (بند #31)"
+  },
+  {
+    "id": "t_0312_32",
+    "date": "2026-12-03",
+    "type": "expense",
+    "clientName": "مصاريف مطابقة البيضاء عبدالحليم وعبدالمعطي",
+    "amount": 20000.0,
+    "ref": "جرد-03-12-32",
+    "status": "settled",
+    "notes": "من جرد الصندوق 03/12/2026 (بند #32)"
+  },
+  {
+    "id": "t_0312_33",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "د عادل الاندلس",
+    "amount": 50000.0,
+    "ref": "جرد-03-12-33",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #33) (الاسم في الكشف: عادل الاندلس)"
+  },
+  {
+    "id": "t_0312_34",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "اليمن السعيد",
+    "amount": 14000.0,
+    "ref": "جرد-03-12-34",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #34)"
+  },
+  {
+    "id": "t_0312_35",
+    "date": "2026-12-03",
+    "type": "client_credit",
+    "clientName": "تخزينة بيد الفروي صندوق البيضاء",
+    "amount": 7000.0,
+    "ref": "جرد-03-12-35",
+    "status": "pending",
+    "notes": "سند قبض / قيد عميل من جرد 03/12/2026 (بند #35)"
+  },
+  {
+    "id": "t_0312_36",
+    "date": "2026-12-03",
+    "type": "expense",
+    "clientName": "تعبئة بترول السبت",
+    "amount": 22800.0,
+    "ref": "جرد-03-12-36",
+    "status": "settled",
+    "notes": "من جرد الصندوق 03/12/2026 (بند #36)"
+  },
+  {
+    "id": "t_0312_37",
+    "date": "2026-12-03",
+    "type": "expense",
+    "clientName": "مصاريف مطابقة انا وعبدالحليم",
+    "amount": 13000.0,
+    "ref": "جرد-03-12-37",
+    "status": "settled",
+    "notes": "من جرد الصندوق 03/12/2026 (بند #37)"
+  },
+  {
+    "id": "t_0312_38",
+    "date": "2026-12-03",
+    "type": "expense",
+    "clientName": "شراء جاكت ل محاسب العودي",
+    "amount": 3000.0,
+    "ref": "جرد-03-12-38",
+    "status": "settled",
+    "notes": "من جرد الصندوق 03/12/2026 (بند #38)"
+  },
+  {
+    "id": "t_0312_39",
+    "date": "2026-12-03",
+    "type": "expense",
+    "clientName": "قيمة فاتورة قمشات قدام",
+    "amount": 7500.0,
+    "ref": "جرد-03-12-39",
+    "status": "settled",
+    "notes": "من جرد الصندوق 03/12/2026 (بند #39)"
+  }
+],
+  trash: []
+};
+
+let state = loadState();
+let activeReportTab = 'all_tx';
+let selectedClientName = null;
+let calcExpr = '';
+let lastCalcVal = '';
+
+function cloneDefaultState() {
+  return JSON.parse(JSON.stringify(defaultState));
+}
+
+function loadState() {
+  try {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const k of LEGACY_KEYS) {
+        const oldRaw = localStorage.getItem(k);
+        if (oldRaw) { raw = oldRaw; break; }
+      }
+    }
+    if (!raw) return cloneDefaultState();
+    const parsed = JSON.parse(raw);
+    return {
+      clients: Array.isArray(parsed.clients) ? parsed.clients : [],
+      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+      trash: Array.isArray(parsed.trash) ? parsed.trash : []
+    };
+  } catch (e) {
+    return cloneDefaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const nowStr = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const lbl = document.getElementById('lastSavedLabel');
+  if (lbl) lbl.textContent = `مرجع الجرد: 03/12/2026 | آخر حفظ: ${nowStr}`;
+}
+
+function resetToInventory0312() {
+  if (!confirm('إعادة ضبط البيانات إلى كشف جرد 03/12/2026 الأصلي؟')) return;
+  state = cloneDefaultState();
+  selectedClientName = null;
+  document.getElementById('clientStatementBox').style.display = 'none';
+  saveState();
+  cancelEditOrReset();
+  renderAllReports();
+  showToast('تمت استعادة بيانات 03/12/2026');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function fmtNum(n) {
+  const num = Number(n) || 0;
+  return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function escapeJsArg(str) {
+  return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+function handleQuickCmdKey(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    executeSearchOrCommand();
+  }
+}
+
+function switchReportTab(tabKey) {
+  activeReportTab = tabKey;
+  document.querySelectorAll('.rtab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.rtab === tabKey);
+  });
+  document.querySelectorAll('.rtab-panel').forEach(panel => {
+    panel.style.display = panel.id === 'rtab-' + tabKey ? 'block' : 'none';
+  });
+  renderSubKpiStrip();
+  if (tabKey === 'pending_settle') renderReconciliation();
+}
+
+function quickSetTypeAndFocus(type) {
+  setTxType(type);
+  document.getElementById('txAmount').focus();
+  showToast('تم تجهيز نموذج القيد');
+}
+
+function quickSetTypeAndFocusForSelectedClient() {
+  if (!selectedClientName) return;
+  setTxType('client_credit');
+  renderClientDropdown(selectedClientName);
+  document.getElementById('txAmount').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast(`تم اختيار العميل: ${selectedClientName}`);
+}
+
+const COMMAND_CATALOG = [
+  { id: 'cmd_credit', label: 'قبض عميل (دائن / معلق)', keywords: 'قبض عميل دائن معلق سند تحصيل صيدلية', style: 'btn-soft', action: () => quickSetTypeAndFocus('client_credit') },
+  { id: 'cmd_debit', label: 'فاتورة / مديونية عميل', keywords: 'فاتورة مديونية عميل مطالبة دين', style: 'btn-soft', action: () => quickSetTypeAndFocus('client_debit') },
+  { id: 'cmd_expense', label: 'مصروف ميداني من العهدة', keywords: 'مصروف ميداني عهدة بنزين بترول حمالة زيت مطابقة نقل', style: 'btn-soft', action: () => quickSetTypeAndFocus('expense') },
+  { id: 'cmd_hq', label: 'توريد / تسوية للصندوق الرئيسي', keywords: 'توريد تسوية صندوق رئيسي حوالة صرافة', style: 'btn-soft', action: () => quickSetTypeAndFocus('hq_settle') },
+  { id: 'cmd_add_client', label: '+ إضافة عميل جديد', keywords: 'اضافة عميل جديد بند العملاء منطقة خط', style: 'btn-soft', action: () => openAddClientModal() },
+  { id: 'cmd_calc', label: 'فتح الآلة الحاسبة', keywords: 'الة حاسبة حساب جمع طرح ضرب قسمة مبلغ', style: 'btn-soft', action: () => openCalc() },
+  { id: 'cmd_clear_form', label: 'تفريغ حقول الإدخال', keywords: 'تفريغ مسح حقول جديد الغاء تعديل', style: 'btn-outline', action: () => cancelEditOrReset() },
+  { id: 'cmd_tab_all', label: 'تقرير: سجل القيود واليومية', keywords: 'تقرير سجل قيود يومية حركات سندات تصفية بحث الكل', style: 'btn-soft', action: () => { switchReportTab('all_tx'); showToast('تم فتح سجل القيود واليومية'); } },
+  { id: 'cmd_tab_exp', label: 'تقرير: المصاريف والتحليل', keywords: 'تقرير مصاريف مصروفات ميدانية بنزين حمالة عهدة تحليل', style: 'btn-soft', action: () => { switchReportTab('expenses'); showToast('تم فتح تقرير المصاريف والتحليل'); } },
+  { id: 'cmd_tab_clients', label: 'تقرير: أرصدة العملاء وكشوف الحساب', keywords: 'تقرير عملاء ارصدة دائن مدين كشف حساب', style: 'btn-soft', action: () => { switchReportTab('clients'); showToast('تم فتح أرصدة العملاء وكشوف الحساب'); } },
+  { id: 'cmd_tab_pending', label: 'مطابقة وتسوية الصندوق', keywords: 'مطابقة تسوية سندات معلقة ترحيل صندوق اعتماد فرق', style: 'btn-warning', action: () => { switchReportTab('pending_settle'); showToast('تم فتح مطابقة وتسوية الصندوق'); } },
+  { id: 'cmd_settle_all', label: 'تنفيذ: تسوية كافة المعلّق', keywords: 'تسوية كافة المعلق ترحيل الكل صندوق', style: 'btn-warning', action: () => settleAllPending() },
+  { id: 'cmd_print_view', label: 'طباعة التقرير الحالي A4', keywords: 'طباعة تقرير a4 pdf ورق الحالي', style: 'btn-success', action: () => preparePrintReport('active_view') },
+  { id: 'cmd_print_pending', label: 'طباعة السندات المعلّقة A4', keywords: 'طباعة سندات معلقة a4 تقرير', style: 'btn-success', action: () => preparePrintReport('pending') },
+  { id: 'cmd_export_csv', label: 'تصدير جدول CSV', keywords: 'تصدير csv اكسل جدول بيانات', style: 'btn-outline', action: () => exportCSV() },
+  { id: 'cmd_wa_share', label: 'إرسال ملخص واتساب', keywords: 'واتساب مشاركة ملخص جرد ارسال', style: 'btn-success', action: () => shareWhatsAppSummary() },
+  { id: 'cmd_wa_copy', label: 'نسخ ملخص واتساب', keywords: 'نسخ ملخص واتساب حافظة نص', style: 'btn-outline', action: () => copyWhatsAppSummary() },
+  { id: 'cmd_export_json', label: 'تصدير نسخة JSON', keywords: 'تصدير json نسخة احتياطية حفظ ملف', style: 'btn-outline', action: () => exportJSON() },
+  { id: 'cmd_tab_backup', label: 'النسخ JSON وواتساب والمهملات', keywords: 'نسخ استيراد json واتساب سلة مهملات محذوفات', style: 'btn-outline', action: () => { switchReportTab('backup_trash'); showToast('تم فتح النسخ JSON وواتساب والمهملات'); } },
+  { id: 'cmd_empty_trash', label: 'إفراغ سلة المهملات', keywords: 'افراغ سلة مهملات حذف نهائي', style: 'btn-danger', action: () => emptyTrash() },
+  { id: 'cmd_reset_0312', label: 'استعادة جرد 03/12/2026', keywords: 'استعادة اعادة ضبط جرد 03/12/2026 اصلي', style: 'btn-outline', action: () => resetToInventory0312() }
+];
+
+function normalizeArabicSearch(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ـ/g, '')
+    .trim();
+}
+
+function getMatchingCommands(query) {
+  const q = normalizeArabicSearch(query);
+  if (!q) return COMMAND_CATALOG;
+  const terms = q.split(/\s+/).filter(Boolean);
+  return COMMAND_CATALOG.filter(cmd => {
+    const hay = normalizeArabicSearch(`${cmd.label} ${cmd.keywords}`);
+    return terms.every(term => hay.includes(term));
+  });
+}
+
+function filterCommandCatalog() {
+  const q = document.getElementById('quickCmdInput').value;
+  const matches = getMatchingCommands(q);
+  const countEl = document.getElementById('cmdMatchCount');
+  const listEl = document.getElementById('quickCmdsList');
+
+  if (countEl) {
+    countEl.textContent = q.trim()
+      ? `نتائج البحث في الأوامر: ${matches.length} من ${COMMAND_CATALOG.length}`
+      : `جميع الأوامر المتاحة (${COMMAND_CATALOG.length})`;
+  }
+
+  if (!listEl) return;
+  if (!matches.length) {
+    listEl.innerHTML = `<span style="font-size:13px; color:var(--muted);">لا يوجد أمر مطابق نصياً — اضغط "تنفيذ الأمر" لإدخال قيد بمبلغ ورقم من النص المكتوب.</span>`;
+    return;
+  }
+
+  listEl.innerHTML = matches.map(cmd => `
+    <button type="button" class="btn ${cmd.style} btn-sm" onclick="triggerCatalogCommand('${cmd.id}')">${escapeHtml(cmd.label)}</button>
+  `).join('');
+}
+
+function triggerCatalogCommand(cmdId) {
+  const cmd = COMMAND_CATALOG.find(c => c.id === cmdId);
+  if (!cmd) return;
+  cmd.action();
+}
+
+function clearCommandSearch() {
+  const input = document.getElementById('quickCmdInput');
+  input.value = '';
+  filterCommandCatalog();
+  input.focus();
+}
+
+function executeSearchOrCommand() {
+  const input = document.getElementById('quickCmdInput');
+  const raw = input.value.trim();
+  if (!raw) {
+    showToast('اكتب أمراً أو كلمة بحث أولاً');
+    return;
+  }
+
+  const hasAmount = /([0-9]+(?:\.[0-9]+)?)/.test(raw);
+  const matches = getMatchingCommands(raw);
+
+  if (!hasAmount && matches.length === 1) {
+    matches[0].action();
+    input.value = '';
+    filterCommandCatalog();
+    return;
+  }
+
+  if (!hasAmount && matches.length > 1) {
+    matches[0].action();
+    showToast(`تم تنفيذ الأمر الأول المطابق: ${matches[0].label}`);
+    return;
+  }
+
+  runQuickCommand();
+  filterCommandCatalog();
+}
+
+function runQuickCommand() {
+  const input = document.getElementById('quickCmdInput');
+  const raw = input.value.trim();
+  if (!raw) {
+    showToast('اكتب أمراً أولاً');
+    return;
+  }
+
+  if (raw.includes('تسوية') && raw.includes('معلق')) {
+    settleAllPending();
+    input.value = '';
+    return;
+  }
+  if (raw.includes('مصاريف') || raw.includes('مصروفات')) {
+    switchReportTab('expenses');
+    showToast('تم عرض تقرير المصاريف والتحليل');
+    return;
+  }
+  if (raw.includes('عملاء') || raw.includes('أرصدة')) {
+    switchReportTab('clients');
+    showToast('تم عرض أرصدة العملاء وكشوف الحساب');
+    return;
+  }
+  if (raw.includes('طباعة') || raw.includes('تقرير')) {
+    preparePrintReport('active_view');
+    return;
+  }
+
+  const numMatch = raw.match(/([0-9]+(?:\.[0-9]+)?)/);
+  if (!numMatch) {
+    showToast('لم يتم العثور على مبلغ في الأمر');
+    return;
+  }
+  const amount = parseFloat(numMatch[1]);
+  const isExpense = raw.startsWith('مصروف') || raw.includes('بنزين') || raw.includes('بترول') || raw.includes('حمالة') || raw.includes('زيت') || raw.includes('مطابقة');
+  const isSettle = raw.startsWith('توريد') || raw.includes('صندوق');
+
+  let area = 'ميداني';
+  for (const a of ['صنعاء', 'ذمار', 'معبر', 'رداع', 'البيضاء', 'إب']) {
+    if (raw.includes(a)) { area = a; break; }
+  }
+
+  const restText = raw
+    .replace(numMatch[1], '')
+    .replace(/^(مصروف|قبض|توريد)\s*/i, '')
+    .replace(new RegExp(area, 'g'), '')
+    .trim();
+
+  if (isExpense) {
+    setTxType('expense');
+    document.getElementById('txAmount').value = amount;
+    document.getElementById('txExpenseArea').value = area;
+    document.getElementById('txExpenseRoute').value = restText || 'مصروف ميداني';
+    if (restText.includes('حمالة')) document.getElementById('txExpenseCat').value = 'أجور حمالة';
+    else if (restText.includes('زيت')) document.getElementById('txExpenseCat').value = 'تغيير زيت وصيانة';
+    else if (restText.includes('مطابقة')) document.getElementById('txExpenseCat').value = 'مصاريف مطابقة';
+    else if (restText.includes('بنزين') || restText.includes('بترول')) document.getElementById('txExpenseCat').value = 'بنزين';
+    else document.getElementById('txExpenseCat').value = 'أخرى';
+  } else if (isSettle) {
+    setTxType('hq_settle');
+    document.getElementById('txAmount').value = amount;
+    document.getElementById('txNotes').value = restText || ('توريد للصندوق (' + area + ')');
+  } else {
+    setTxType('client_credit');
+    document.getElementById('txAmount').value = amount;
+    document.getElementById('txRouteArea').value = area;
+    if (restText) {
+      const found = state.clients.find(c => c.name.includes(restText) || restText.includes(c.name));
+      if (found) {
+        renderClientDropdown(found.name);
+      } else {
+        document.getElementById('txClientSelect').value = '__new__';
+        onClientSelectChange();
+        document.getElementById('txNewClientName').value = restText;
+      }
+    }
+  }
+
+  document.getElementById('txForm').requestSubmit();
+  input.value = '';
+}
+
+function setTxType(type) {
+  document.getElementById('txType').value = type;
+  document.querySelectorAll('.type-chip').forEach(ch => {
+    ch.className = 'type-chip';
+    if (ch.dataset.type === type) {
+      if (type === 'client_credit') ch.classList.add('active-credit');
+      if (type === 'client_debit') ch.classList.add('active-debit');
+      if (type === 'expense') ch.classList.add('active-expense');
+      if (type === 'hq_settle') ch.classList.add('active-settle');
+    }
+  });
+
+  const badge = document.getElementById('formModeBadge');
+  const hint = document.getElementById('typeHint');
+  const clientFields = document.getElementById('clientFields');
+  const expenseFields = document.getElementById('expenseFields');
+  const statusSelect = document.getElementById('txStatus');
+  const isEditing = Boolean(document.getElementById('editTxId').value);
+
+  if (type === 'client_credit') {
+    badge.className = 'pill pill-credit';
+    badge.textContent = 'قبض عميل (دائن / معلق)';
+    hint.innerHTML = 'يُقيّد المبلغ الدائن للعميل ضمن بند العملاء ويُدرج كـ <strong>سند قبض معلّق</strong> تحت التسوية حتى ترحيله للصندوق الرئيسي.';
+    clientFields.style.display = 'grid';
+    expenseFields.style.display = 'none';
+    if (!isEditing) statusSelect.value = 'pending';
+  } else if (type === 'client_debit') {
+    badge.className = 'pill pill-debit';
+    badge.textContent = 'فاتورة / مديونية عميل';
+    hint.innerHTML = 'يسجّل مطالبة أو فاتورة مدينة على العميل لتتبع صافي رصيده مقابل المقبوضات الدائنة.';
+    clientFields.style.display = 'grid';
+    expenseFields.style.display = 'none';
+    if (!isEditing) statusSelect.value = 'settled';
+  } else if (type === 'expense') {
+    badge.className = 'pill pill-expense';
+    badge.textContent = 'مصروف ميداني من العهدة';
+    hint.innerHTML = 'يسجّل مصروفاً ميدانياً من المقبوضات النقدية في العهدة ويخصم من صافي العهدة المتبقية.';
+    clientFields.style.display = 'none';
+    expenseFields.style.display = 'grid';
+    if (!isEditing) statusSelect.value = 'settled';
+  } else {
+    badge.className = 'pill pill-settle';
+    badge.textContent = 'توريد / تسوية للصندوق الرئيسي';
+    hint.innerHTML = 'يسجّل توريداً أو تسوية مالية نحو الصندوق الرئيسي للشركة أو قنوات الصرافة والتحصيل.';
+    clientFields.style.display = 'none';
+    expenseFields.style.display = 'none';
+    if (!isEditing) statusSelect.value = 'settled';
+  }
+}
+
+function onClientSelectChange() {
+  const val = document.getElementById('txClientSelect').value;
+  document.getElementById('newClientNameWrap').style.display = val === '__new__' ? 'block' : 'none';
+}
+
+function cancelEditOrReset() {
+  document.getElementById('editTxId').value = '';
+  document.getElementById('formHeadingText').textContent = 'مركز الأوامر وتسجيل القيود المحاسبية';
+  document.getElementById('saveTxBtn').textContent = 'حفظ القيد';
+  document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('txAmount').value = '';
+  document.getElementById('txRef').value = '';
+  document.getElementById('txNotes').value = '';
+  document.getElementById('txNewClientName').value = '';
+  document.getElementById('txExpenseRoute').value = '';
+  document.getElementById('txExpenseArea').value = 'ميداني';
+  document.getElementById('txRouteArea').value = '';
+  document.getElementById('txChannel').value = 'نقد ميداني (عهدة)';
+  renderClientDropdown();
+  setTxType('client_credit');
+}
+
+function startEditTx(id) {
+  const tx = state.transactions.find(t => t.id === id);
+  if (!tx) return;
+  document.getElementById('editTxId').value = tx.id;
+  document.getElementById('formHeadingText').textContent = 'تعديل قيد محاسبي';
+  document.getElementById('saveTxBtn').textContent = 'تحديث القيد';
+  setTxType(tx.type);
+  document.getElementById('txDate').value = tx.date;
+  document.getElementById('txAmount').value = tx.amount;
+  document.getElementById('txRef').value = tx.ref || '';
+  document.getElementById('txStatus').value = tx.status || 'pending';
+  document.getElementById('txNotes').value = tx.notes || '';
+  if (tx.channel) document.getElementById('txChannel').value = tx.channel;
+
+  if (tx.type === 'client_credit' || tx.type === 'client_debit') {
+    renderClientDropdown(tx.clientName);
+    const existingClient = state.clients.find(c => c.name === tx.clientName);
+    document.getElementById('txRouteArea').value = existingClient ? (existingClient.area || '') : '';
+  } else if (tx.type === 'expense') {
+    document.getElementById('txExpenseRoute').value = tx.clientName;
+    document.getElementById('txExpenseArea').value = getAreaForTx(tx);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('تم تحميل القيد للتعديل');
+}
+
+function ensureClientExists(name, area = '') {
+  const clean = (name || '').trim();
+  if (!clean) return;
+  const exists = state.clients.some(c => c.name.trim() === clean);
+  if (!exists) {
+    state.clients.push({
+      id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      name: clean,
+      area: area.trim() || 'ميداني'
+    });
+  }
+}
+
+function saveTransaction(e) {
+  e.preventDefault();
+  const editId = document.getElementById('editTxId').value;
+  const type = document.getElementById('txType').value;
+  const date = document.getElementById('txDate').value;
+  const amount = parseFloat(document.getElementById('txAmount').value);
+  const ref = document.getElementById('txRef').value.trim();
+  const channel = document.getElementById('txChannel').value;
+  const status = document.getElementById('txStatus').value;
+  let notes = document.getElementById('txNotes').value.trim();
+
+  if (!date || isNaN(amount) || amount <= 0) {
+    showToast('يرجى إدخال تاريخ ومبلغ صحيح');
+    return;
+  }
+
+  if (channel && !notes.includes(channel)) {
+    notes = notes ? `${notes} | قناة: ${channel}` : `قناة: ${channel}`;
+  }
+
+  let partyLabel = '';
+  const chosenRoute = document.getElementById('txRouteArea').value.trim();
+  if (type === 'client_credit' || type === 'client_debit') {
+    const sel = document.getElementById('txClientSelect').value;
+    if (sel === '__new__') {
+      partyLabel = document.getElementById('txNewClientName').value.trim();
+      if (!partyLabel) {
+        showToast('يرجى إدخال اسم العميل الجديد');
+        return;
+      }
+      ensureClientExists(partyLabel, chosenRoute || 'ميداني');
+    } else {
+      partyLabel = sel;
+      ensureClientExists(partyLabel, chosenRoute || '');
+      if (chosenRoute) {
+        const cIdx = state.clients.findIndex(c => c.name === partyLabel);
+        if (cIdx !== -1) state.clients[cIdx].area = chosenRoute;
+      }
+    }
+  } else if (type === 'expense') {
+    const cat = document.getElementById('txExpenseCat').value;
+    const expArea = document.getElementById('txExpenseArea').value;
+    const route = document.getElementById('txExpenseRoute').value.trim();
+    partyLabel = route ? (route.includes(cat) ? route : `${cat} - ${route}`) : cat;
+    if (expArea && expArea !== 'ميداني' && !notes.includes(expArea)) {
+      notes = notes ? `${notes} | خط: ${expArea}` : `خط: ${expArea}`;
+    }
+  } else {
+    partyLabel = 'الصندوق الرئيسي للشركة';
+  }
+
+  if (editId) {
+    const idx = state.transactions.findIndex(t => t.id === editId);
+    if (idx !== -1) {
+      state.transactions[idx] = {
+        ...state.transactions[idx],
+        date,
+        type,
+        clientName: partyLabel,
+        amount,
+        ref,
+        channel,
+        status,
+        notes
+      };
+    }
+    saveState();
+    cancelEditOrReset();
+    renderAllReports();
+    showToast('تم تحديث القيد بنجاح');
+    return;
+  }
+
+  state.transactions.unshift({
+    id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    date,
+    type,
+    clientName: partyLabel,
+    amount,
+    ref,
+    channel,
+    status,
+    notes
+  });
+
+  saveState();
+  cancelEditOrReset();
+  renderAllReports();
+  showToast('تم حفظ القيد بنجاح');
+}
+
+function toggleTxStatus(id) {
+  const tx = state.transactions.find(t => t.id === id);
+  if (!tx) return;
+  tx.status = tx.status === 'pending' ? 'settled' : 'pending';
+  saveState();
+  renderAllReports();
+  showToast(tx.status === 'settled' ? 'تم ترحيل السند كمسوّى' : 'تم إرجاع السند كمعلّق');
+}
+
+function settleAllPending() {
+  const pendingItems = state.transactions.filter(t => t.status === 'pending');
+  if (!pendingItems.length) {
+    showToast('لا توجد سندات معلّقة حالياً');
+    return;
+  }
+  if (!confirm(`هل تريد تسوية وترحيل ${pendingItems.length} سند معلّق للصندوق الرئيسي؟`)) return;
+  pendingItems.forEach(t => { t.status = 'settled'; });
+  saveState();
+  renderAllReports();
+  showToast('تمت تسوية جميع السندات المعلّقة');
+}
+
+function deleteTx(id) {
+  if (!confirm('نقل هذا القيد إلى سلة المهملات؟')) return;
+  const idx = state.transactions.findIndex(t => t.id === id);
+  if (idx === -1) return;
+  const [removed] = state.transactions.splice(idx, 1);
+  removed.deletedAt = new Date().toISOString().slice(0, 10);
+  state.trash.unshift(removed);
+  saveState();
+  renderAllReports();
+  showToast('تم النقل إلى سلة المهملات');
+}
+
+function restoreTx(id) {
+  const idx = state.trash.findIndex(t => t.id === id);
+  if (idx === -1) return;
+  const [item] = state.trash.splice(idx, 1);
+  delete item.deletedAt;
+  state.transactions.unshift(item);
+  saveState();
+  renderAllReports();
+  showToast('تمت استعادة القيد');
+}
+
+function deleteTrashForever(id) {
+  if (!confirm('حذف هذا القيد نهائياً ولا يمكن التراجع؟')) return;
+  state.trash = state.trash.filter(t => t.id !== id);
+  saveState();
+  renderAllReports();
+  showToast('تم الحذف النهائي');
+}
+
+function emptyTrash() {
+  if (!state.trash.length) return;
+  if (!confirm('إفراغ سلة المهملات بالكامل؟')) return;
+  state.trash = [];
+  saveState();
+  renderAllReports();
+  showToast('تم إفراغ سلة المهملات');
+}
+
+function computeSummary() {
+  let totalCredit = 0;
+  let pendingCredit = 0;
+  let totalDebit = 0;
+  let totalExpense = 0;
+  let totalHqSettle = 0;
+
+  for (const t of state.transactions) {
+    const amt = Number(t.amount) || 0;
+    if (t.type === 'client_credit') {
+      totalCredit += amt;
+      if (t.status === 'pending') pendingCredit += amt;
+    } else if (t.type === 'client_debit') {
+      totalDebit += amt;
+    } else if (t.type === 'expense') {
+      totalExpense += amt;
+    } else if (t.type === 'hq_settle') {
+      totalHqSettle += amt;
+    }
+  }
+
+  const cashInCustody = totalCredit - totalExpense - totalHqSettle;
+  const netClientBalance = totalCredit - totalDebit;
+  return { totalCredit, pendingCredit, totalDebit, totalExpense, totalHqSettle, cashInCustody, netClientBalance };
+}
+
+function renderKPIs() {
+  const s = computeSummary();
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-box">
+      <div class="kpi-label">إجمالي قبض العملاء (دائن)</div>
+      <div class="kpi-val c-pos num">${fmtNum(s.totalCredit)}</div>
+      <div class="kpi-note">مدين العملاء: <span class="num">${fmtNum(s.totalDebit)}</span> | الصافي: <span class="num">${fmtNum(s.netClientBalance)}</span></div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">سندات قبض معلّقة للصندوق</div>
+      <div class="kpi-val c-warn num">${fmtNum(s.pendingCredit)}</div>
+      <div class="kpi-note">بانتظار التسوية والترحيل</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">المصروفات الميدانية من العهدة</div>
+      <div class="kpi-val c-neg num">${fmtNum(s.totalExpense)}</div>
+      <div class="kpi-note">المورّد للصندوق الرئيسي: <span class="num">${fmtNum(s.totalHqSettle)}</span></div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">صافي العهدة المتبقية</div>
+      <div class="kpi-val c-pri num">${fmtNum(s.cashInCustody)}</div>
+      <div class="kpi-note">قبض العملاء − المصاريف − التوريد</div>
+    </div>
+  `;
+  renderReconciliation();
+}
+
+function renderReconciliation() {
+  const s = computeSummary();
+  const banner = document.getElementById('reconBanner');
+  if (!banner) return;
+  const actualRaw = document.getElementById('actualCashInput') ? document.getElementById('actualCashInput').value : '';
+  const noteRaw = document.getElementById('reconNoteInput') ? document.getElementById('reconNoteInput').value.trim() : '';
+
+  if (actualRaw === '' || isNaN(parseFloat(actualRaw))) {
+    banner.className = 'recon-banner';
+    banner.innerHTML = `
+      <div>
+        <strong>المعادلة المحاسبية للعهدة:</strong>
+        <span class="num">${fmtNum(s.totalCredit)}</span> (قبض) −
+        <span class="num">${fmtNum(s.totalExpense)}</span> (مصاريف) −
+        <span class="num">${fmtNum(s.totalHqSettle)}</span> (توريد) =
+        <strong class="c-pri num">${fmtNum(s.cashInCustody)}</strong>
+      </div>
+      <div style="font-size:12.5px; color:var(--muted);">أدخل النقد الفعلي في تبويب المطابقة لفحص الفارق</div>
+    `;
+    return;
+  }
+
+  const actual = parseFloat(actualRaw);
+  const diff = actual - s.cashInCustody;
+  if (Math.abs(diff) < 0.01) {
+    banner.className = 'recon-banner recon-ok';
+    banner.innerHTML = `
+      <div><strong>مطابقة صحيحة 100%:</strong> الرصيد الفعلي (<span class="num">${fmtNum(actual)}</span>) يطابق صافي العهدة الدفتري (<span class="num">${fmtNum(s.cashInCustody)}</span>).</div>
+      ${noteRaw ? `<span style="font-size:12.5px;">${escapeHtml(noteRaw)}</span>` : ''}
+    `;
+  } else {
+    banner.className = 'recon-banner recon-diff';
+    banner.innerHTML = `
+      <div>
+        <strong>يوجد فرق مطابقة:</strong>
+        الفعلي <span class="num">${fmtNum(actual)}</span> مقابل الدفتري <span class="num">${fmtNum(s.cashInCustody)}</span> —
+        الفارق: <strong class="num">${diff > 0 ? '+' : ''}${fmtNum(diff)}</strong>
+      </div>
+      ${noteRaw ? `<span style="font-size:12.5px;">${escapeHtml(noteRaw)}</span>` : ''}
+    `;
+  }
+}
+
+function renderSubKpiStrip() {
+  const s = computeSummary();
+  const filteredTx = getFilteredTransactions();
+  const filteredTotal = filteredTx.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+  const expCount = state.transactions.filter(t => t.type === 'expense').length;
+  const pendingCount = state.transactions.filter(t => t.status === 'pending').length;
+
+  document.getElementById('subKpiStrip').innerHTML = `
+    <div class="mini-stat">
+      <span>إجمالي القيود المصفّاة (${filteredTx.length})</span>
+      <strong class="c-pri num">${fmtNum(filteredTotal)}</strong>
+    </div>
+    <div class="mini-stat">
+      <span>إجمالي المصاريف (${expCount} بند)</span>
+      <strong class="c-neg num">${fmtNum(s.totalExpense)}</strong>
+    </div>
+    <div class="mini-stat">
+      <span>عدد السندات المعلّقة</span>
+      <strong class="c-warn num">${pendingCount} سند (${fmtNum(s.pendingCredit)})</strong>
+    </div>
+    <div class="mini-stat">
+      <span>صافي العهدة المتبقية</span>
+      <strong class="c-pos num">${fmtNum(s.cashInCustody)}</strong>
+    </div>
+  `;
+}
+
+function renderClientDropdown(preferredValue = '') {
+  const sel = document.getElementById('txClientSelect');
+  const names = new Set(state.clients.map(c => c.name));
+  state.transactions.forEach(t => {
+    if (t.type === 'client_credit' || t.type === 'client_debit') {
+      names.add(t.clientName);
+    }
+  });
+  const sorted = Array.from(names).sort((a, b) => a.localeCompare(b, 'ar'));
+  sel.innerHTML = sorted.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('') +
+    `<option value="__new__">+ عميل جديد...</option>`;
+  if (preferredValue && sorted.includes(preferredValue)) {
+    sel.value = preferredValue;
+  }
+  onClientSelectChange();
+}
+
+function typeBadge(type) {
+  if (type === 'client_credit') return `<span class="pill pill-credit">قبض عميل (دائن)</span>`;
+  if (type === 'client_debit') return `<span class="pill pill-debit">مديونية عميل</span>`;
+  if (type === 'expense') return `<span class="pill pill-expense">مصروف ميداني</span>`;
+  return `<span class="pill pill-settle">توريد للصندوق</span>`;
+}
+
+function statusBadge(status) {
+  if (status === 'pending') return `<span class="pill pill-pending">معلّق</span>`;
+  return `<span class="pill pill-settled">مسوّى</span>`;
+}
+
+function getAreaForTx(tx) {
+  const c = state.clients.find(item => item.name === tx.clientName);
+  if (c && c.area) return c.area;
+  const txt = `${tx.clientName} ${tx.notes || ''}`;
+  for (const area of ['صنعاء', 'ذمار', 'معبر', 'رداع', 'البيضاء', 'إب']) {
+    if (txt.includes(area)) return area;
+  }
+  return 'ميداني';
+}
+
+function inferExpenseCategory(tx) {
+  const txt = `${tx.clientName} ${tx.notes || ''}`;
+  if (txt.includes('حمالة')) return 'أجور حمالة';
+  if (txt.includes('زيت') || txt.includes('صيانة')) return 'تغيير زيت وصيانة';
+  if (txt.includes('مطابقة')) return 'مصاريف مطابقة';
+  if (txt.includes('بنزين') || txt.includes('بترول')) return 'بنزين';
+  if (txt.includes('نقل') || txt.includes('حوالة') || txt.includes('حوالات')) return 'نقل وحوالات';
+  return 'أخرى';
+}
+
+function getFilteredTransactions() {
+  const fType = document.getElementById('filterType').value;
+  const fStatus = document.getElementById('filterStatus').value;
+  const fArea = document.getElementById('filterTxArea').value;
+  const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+  return state.transactions.filter(t => {
+    if (fType !== 'all' && t.type !== fType) return false;
+    if (fStatus !== 'all' && t.status !== fStatus) return false;
+    if (fArea !== 'all' && getAreaForTx(t) !== fArea) return false;
+    if (q) {
+      const hay = `${t.clientName} ${t.ref || ''} ${t.notes || ''} ${t.date} ${getAreaForTx(t)} ${t.channel || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderTransactionsTable() {
+  const rows = getFilteredTransactions();
+  const tbody = document.getElementById('txTableBody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted);">لا توجد قيود مطابقة</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map((t, i) => `
+    <tr>
+      <td class="num">${i + 1}</td>
+      <td class="num">${escapeHtml(t.date)}</td>
+      <td>${typeBadge(t.type)}</td>
+      <td>
+        <strong>${escapeHtml(t.clientName)}</strong>
+        ${t.notes ? `<div style="font-size:12px; color:var(--muted);">${escapeHtml(t.notes)}</div>` : ''}
+      </td>
+      <td>${escapeHtml(getAreaForTx(t))}</td>
+      <td class="num">${escapeHtml(t.ref || '-')}</td>
+      <td class="num"><strong>${fmtNum(t.amount)}</strong></td>
+      <td>${statusBadge(t.status)}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-soft btn-sm" onclick="startEditTx('${t.id}')">تعديل</button>
+        <button class="btn btn-outline btn-sm" onclick="toggleTxStatus('${t.id}')">
+          ${t.status === 'pending' ? 'تسوية' : 'تعليق'}
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTx('${t.id}')">حذف</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderExpensesReport() {
+  const fArea = (document.getElementById('filterExpArea') && document.getElementById('filterExpArea').value) || 'all';
+  const q = ((document.getElementById('filterExpSearch') && document.getElementById('filterExpSearch').value) || '').trim().toLowerCase();
+
+  const allExpenses = state.transactions.filter(t => t.type === 'expense');
+  const rows = allExpenses.filter(t => {
+    if (fArea !== 'all' && getAreaForTx(t) !== fArea) return false;
+    if (q) {
+      const hay = `${t.clientName} ${t.ref || ''} ${t.notes || ''} ${t.date}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('expensesTableBody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد مصاريف مطابقة</td></tr>`;
+  } else {
+    tbody.innerHTML = rows.map((t, i) => `
+      <tr>
+        <td class="num">${i + 1}</td>
+        <td class="num">${escapeHtml(t.date)}</td>
+        <td>
+          <strong>${escapeHtml(t.clientName)}</strong>
+          ${t.notes ? `<div style="font-size:12px; color:var(--muted);">${escapeHtml(t.notes)}</div>` : ''}
+        </td>
+        <td>${escapeHtml(getAreaForTx(t))}</td>
+        <td class="num">${escapeHtml(t.ref || '-')}</td>
+        <td class="num c-neg"><strong>${fmtNum(t.amount)}</strong></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-soft btn-sm" onclick="startEditTx('${t.id}')">تعديل</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteTx('${t.id}')">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  const totalExp = allExpenses.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+  const catMap = new Map();
+  const areaMap = new Map();
+  for (const t of allExpenses) {
+    const amt = Number(t.amount) || 0;
+    const cat = inferExpenseCategory(t);
+    const area = getAreaForTx(t);
+    const prevCat = catMap.get(cat) || { count: 0, sum: 0 };
+    catMap.set(cat, { count: prevCat.count + 1, sum: prevCat.sum + amt });
+    const prevArea = areaMap.get(area) || { count: 0, sum: 0 };
+    areaMap.set(area, { count: prevArea.count + 1, sum: prevArea.sum + amt });
+  }
+
+  const catBody = document.getElementById('expByCatBody');
+  catBody.innerHTML = Array.from(catMap.entries()).sort((a, b) => b[1].sum - a[1].sum).map(([k, v]) => {
+    const pct = totalExp > 0 ? ((v.sum / totalExp) * 100).toFixed(1) : '0.0';
+    return `<tr><td><strong>${escapeHtml(k)}</strong></td><td class="num">${v.count}</td><td class="num c-neg"><strong>${fmtNum(v.sum)}</strong></td><td class="num">${pct}%</td></tr>`;
+  }).join('') || `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>`;
+
+  const areaBody = document.getElementById('expByAreaBody');
+  areaBody.innerHTML = Array.from(areaMap.entries()).sort((a, b) => b[1].sum - a[1].sum).map(([k, v]) => {
+    const pct = totalExp > 0 ? ((v.sum / totalExp) * 100).toFixed(1) : '0.0';
+    return `<tr><td><strong>${escapeHtml(k)}</strong></td><td class="num">${v.count}</td><td class="num c-neg"><strong>${fmtNum(v.sum)}</strong></td><td class="num">${pct}%</td></tr>`;
+  }).join('') || `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>`;
+}
+
+function renderClientsReport() {
+  const clientMap = new Map();
+  state.clients.forEach(c => clientMap.set(c.name, c.area || 'ميداني'));
+  state.transactions.forEach(t => {
+    if ((t.type === 'client_credit' || t.type === 'client_debit') && !clientMap.has(t.clientName)) {
+      clientMap.set(t.clientName, 'ميداني');
+    }
+  });
+
+  const fArea = (document.getElementById('filterClientArea') && document.getElementById('filterClientArea').value) || 'all';
+  const fSearch = ((document.getElementById('filterClientSearch') && document.getElementById('filterClientSearch').value) || '').trim().toLowerCase();
+
+  const list = Array.from(clientMap.entries())
+    .filter(([name, area]) => {
+      if (fArea !== 'all' && (area || 'ميداني') !== fArea) return false;
+      if (fSearch && !name.toLowerCase().includes(fSearch) && !(area || '').toLowerCase().includes(fSearch)) return false;
+      return true;
+    })
+    .sort((a, b) => a[0].localeCompare(b[0], 'ar'));
+
+  const tbody = document.getElementById('clientsTableBody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا يوجد عملاء مطابقون</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(([name, area]) => {
+    const txs = state.transactions.filter(t => t.clientName === name && (t.type === 'client_credit' || t.type === 'client_debit'));
+    const credit = txs.filter(t => t.type === 'client_credit').reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+    const debit = txs.filter(t => t.type === 'client_debit').reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+    const pending = txs.filter(t => t.type === 'client_credit' && t.status === 'pending').reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+    const net = credit - debit;
+    const isSel = selectedClientName === name;
+
+    return `
+      <tr class="${isSel ? 'selected-row' : ''}">
+        <td><strong>${escapeHtml(name)}</strong></td>
+        <td>${escapeHtml(area)}</td>
+        <td class="num c-pos"><strong>${fmtNum(credit)}</strong></td>
+        <td class="num c-neg">${fmtNum(debit)}</td>
+        <td class="num ${net >= 0 ? 'c-pos' : 'c-neg'}">
+          <strong>${fmtNum(Math.abs(net))} ${net >= 0 ? '(دائن)' : '(مدين)'}</strong>
+        </td>
+        <td class="num c-warn">${fmtNum(pending)}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-soft btn-sm" onclick="openClientStatement('${escapeJsArg(name)}')">كشف</button>
+          <button class="btn btn-outline btn-sm" onclick="openEditClientModal('${escapeJsArg(name)}')">تعديل</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  if (selectedClientName) {
+    renderClientStatement(selectedClientName);
+  }
+}
+
+function openClientStatement(name) {
+  selectedClientName = name;
+  document.getElementById('clientStatementBox').style.display = 'block';
+  renderClientStatement(name);
+  renderClientsReport();
+}
+
+function renderClientStatement(name) {
+  document.getElementById('statementTitle').textContent = `كشف حساب العميل: ${name}`;
+  const txs = state.transactions.filter(t => t.clientName === name && (t.type === 'client_credit' || t.type === 'client_debit'));
+  const body = document.getElementById('clientStatementBody');
+  if (!txs.length) {
+    body.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد قيود لهذا العميل</td></tr>`;
+    return;
+  }
+  body.innerHTML = txs.map(t => `
+    <tr>
+      <td class="num">${escapeHtml(t.date)}</td>
+      <td>${typeBadge(t.type)}</td>
+      <td class="num">${escapeHtml(t.ref || '-')}</td>
+      <td>${escapeHtml(t.notes || '-')}</td>
+      <td class="num"><strong>${fmtNum(t.amount)}</strong></td>
+      <td>${statusBadge(t.status)}</td>
+    </tr>
+  `).join('');
+}
+
+function renderPendingSettlePage() {
+  const pending = state.transactions.filter(t => t.status === 'pending');
+  const tbody = document.getElementById('pendingSettleBody');
+  if (!pending.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد سندات معلّقة للتسوية</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = pending.map(t => `
+    <tr>
+      <td class="num">${escapeHtml(t.date)}</td>
+      <td>${typeBadge(t.type)} <strong>${escapeHtml(t.clientName)}</strong></td>
+      <td>${escapeHtml(getAreaForTx(t))}</td>
+      <td class="num">${escapeHtml(t.ref || '-')}</td>
+      <td class="num c-warn"><strong>${fmtNum(t.amount)}</strong></td>
+      <td>
+        <button class="btn btn-success btn-sm" onclick="toggleTxStatus('${t.id}')">اعتماد وترحيل للصندوق</button>
+      </td>
+    </tr>
+  `).join('');
+  renderReconciliation();
+}
+
+function renderTrashPage() {
+  const tbody = document.getElementById('trashTableBody');
+  if (!state.trash.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">سلة المهملات فارغة</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = state.trash.map(t => `
+    <tr>
+      <td class="num">${escapeHtml(t.date)}</td>
+      <td>${typeBadge(t.type)}</td>
+      <td>${escapeHtml(t.clientName)}</td>
+      <td class="num">${fmtNum(t.amount)}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-soft btn-sm" onclick="restoreTx('${t.id}')">استعادة</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTrashForever('${t.id}')">حذف نهائي</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function buildWhatsAppSummaryText() {
+  const s = computeSummary();
+  const pendingItems = state.transactions.filter(t => t.status === 'pending');
+  const today = new Date().toISOString().slice(0, 10);
+
+  const lines = [
+    `📊 *ملخص جرد الصندوق والمصاريف والعهدة (${today})*`,
+    `• إجمالي قبض العملاء (دائن): *${fmtNum(s.totalCredit)}*`,
+    `• سندات قبض معلّقة للصندوق الرئيسي (${pendingItems.length} سند): *${fmtNum(s.pendingCredit)}*`,
+    `• المصروفات الميدانية من العهدة: *${fmtNum(s.totalExpense)}*`,
+    `• المورّد / المسوّى للصندوق الرئيسي: *${fmtNum(s.totalHqSettle)}*`,
+    `• صافي العهدة المتبقية: *${fmtNum(s.cashInCustody)}*`
+  ];
+
+  const clientNames = new Set(state.clients.map(c => c.name));
+  state.transactions.forEach(t => {
+    if (t.type === 'client_credit' || t.type === 'client_debit') clientNames.add(t.clientName);
+  });
+
+  const creditBalances = [];
+  Array.from(clientNames).sort((a, b) => a.localeCompare(b, 'ar')).forEach(name => {
+    const txs = state.transactions.filter(t => t.clientName === name && (t.type === 'client_credit' || t.type === 'client_debit'));
+    const credit = txs.filter(t => t.type === 'client_credit').reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+    const debit = txs.filter(t => t.type === 'client_debit').reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+    const net = credit - debit;
+    if (net > 0) creditBalances.push(`  - ${name}: *${fmtNum(net)}* (دائن)`);
+  });
+
+  if (creditBalances.length) {
+    lines.push('');
+    lines.push('👥 *أرصدة العملاء الدائنين:*');
+    lines.push(...creditBalances);
+  }
+
+  if (pendingItems.length) {
+    lines.push('');
+    lines.push('⏳ *تفاصيل السندات المعلّقة:*');
+    pendingItems.slice(0, 15).forEach(t => {
+      const refPart = t.ref ? ` [${t.ref}]` : '';
+      lines.push(`  - ${t.clientName}${refPart}: *${fmtNum(t.amount)}* (${t.date})`);
+    });
+  }
+
+  return lines.join('\n');
+}
+
+function renderWhatsAppPreview() {
+  const box = document.getElementById('waSummaryPreview');
+  if (box) box.value = buildWhatsAppSummaryText();
+}
+
+function copyWhatsAppSummary() {
+  const txt = buildWhatsAppSummaryText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ ملخص واتساب')).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('تم نسخ ملخص واتساب');
+}
+
+function shareWhatsAppSummary() {
+  const txt = buildWhatsAppSummaryText();
+  const url = 'https://wa.me/?text=' + encodeURIComponent(txt);
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function exportCSV() {
+  const rows = getFilteredTransactions();
+  const header = ['الرقم', 'التاريخ', 'النوع', 'العميل_او_البند', 'الخط_او_المنطقة', 'المرجع', 'المبلغ', 'الحالة', 'الملاحظات'];
+  const typeLabel = (tp) => tp === 'client_credit' ? 'قبض عميل (دائن)' : tp === 'client_debit' ? 'مديونية عميل' : tp === 'expense' ? 'مصروف ميداني' : 'توريد للصندوق';
+  const csvEscape = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [
+    header.map(csvEscape).join(','),
+    ...rows.map((t, idx) => [
+      idx + 1,
+      t.date,
+      typeLabel(t.type),
+      t.clientName,
+      getAreaForTx(t),
+      t.ref || '',
+      Number(t.amount) || 0,
+      t.status === 'pending' ? 'معلّق' : 'مسوّى',
+      t.notes || ''
+    ].map(csvEscape).join(','))
+  ];
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `accounting-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('تم تصدير ملف CSV بنجاح');
+}
+
+function renderAllReports() {
+  renderKPIs();
+  renderClientDropdown(document.getElementById('txClientSelect').value);
+  renderTransactionsTable();
+  renderExpensesReport();
+  renderClientsReport();
+  renderPendingSettlePage();
+  renderTrashPage();
+  renderWhatsAppPreview();
+  renderSubKpiStrip();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `accounting-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('تم تصدير النسخة الاحتياطية JSON');
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data.transactions)) {
+        showToast('ملف JSON غير صالح');
+        return;
+      }
+      state = {
+        clients: Array.isArray(data.clients) ? data.clients : [],
+        transactions: data.transactions,
+        trash: Array.isArray(data.trash) ? data.trash : []
+      };
+      saveState();
+      renderAllReports();
+      showToast('تمت استعادة البيانات بنجاح');
+    } catch {
+      showToast('تعذر قراءة ملف JSON');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function openAddClientModal() {
+  document.getElementById('modalClientName').value = '';
+  document.getElementById('modalClientArea').value = '';
+  document.getElementById('clientModal').classList.add('open');
+}
+function closeClientModal() { document.getElementById('clientModal').classList.remove('open'); }
+function closeClientModalOnBackdrop(e) { if (e.target.id === 'clientModal') closeClientModal(); }
+function addClientFromModal() {
+  const name = document.getElementById('modalClientName').value.trim();
+  const area = document.getElementById('modalClientArea').value.trim();
+  if (!name) { showToast('يرجى إدخال اسم العميل'); return; }
+  ensureClientExists(name, area);
+  saveState();
+  renderAllReports();
+  closeClientModal();
+  showToast('تمت إضافة العميل في بند العملاء');
+}
+
+function openEditClientModal(name) {
+  const existing = state.clients.find(c => c.name === name);
+  document.getElementById('editClientOldName').value = name;
+  document.getElementById('editClientName').value = name;
+  document.getElementById('editClientArea').value = existing ? (existing.area || 'ميداني') : 'ميداني';
+  document.getElementById('editClientModal').classList.add('open');
+}
+function closeEditClientModal() { document.getElementById('editClientModal').classList.remove('open'); }
+function closeEditClientModalOnBackdrop(e) { if (e.target.id === 'editClientModal') closeEditClientModal(); }
+function saveEditedClient() {
+  const oldName = document.getElementById('editClientOldName').value;
+  const newName = document.getElementById('editClientName').value.trim();
+  const newArea = document.getElementById('editClientArea').value.trim() || 'ميداني';
+  if (!newName) { showToast('يرجى إدخال اسم العميل'); return; }
+
+  const idx = state.clients.findIndex(c => c.name === oldName);
+  if (idx !== -1) {
+    state.clients[idx].name = newName;
+    state.clients[idx].area = newArea;
+  } else {
+    state.clients.push({ id: 'c_' + Date.now(), name: newName, area: newArea });
+  }
+
+  if (oldName !== newName) {
+    state.transactions.forEach(t => { if (t.clientName === oldName) t.clientName = newName; });
+    if (selectedClientName === oldName) selectedClientName = newName;
+  }
+
+  saveState();
+  renderAllReports();
+  closeEditClientModal();
+  showToast('تم تحديث بيانات العميل');
+}
+
+function openCalc() { document.getElementById('calcModal').classList.add('open'); updateCalcScreen(); }
+function closeCalc() { document.getElementById('calcModal').classList.remove('open'); }
+function closeCalcOnBackdrop(e) { if (e.target.id === 'calcModal') closeCalc(); }
+function updateCalcScreen() { document.getElementById('calcScreen').textContent = calcExpr || '0'; }
+function calcNum(ch) { calcExpr += ch; updateCalcScreen(); }
+function calcOp(op) {
+  if (!calcExpr) return;
+  const last = calcExpr.slice(-1);
+  calcExpr = '+-*/'.includes(last) ? calcExpr.slice(0, -1) + op : calcExpr + op;
+  updateCalcScreen();
+}
+function calcBack() { calcExpr = calcExpr.slice(0, -1); updateCalcScreen(); }
+function calcClear() { calcExpr = ''; lastCalcVal = ''; updateCalcScreen(); }
+function calcEval() {
+  if (!calcExpr) return;
+  try {
+    if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) return;
+    const res = Function('"use strict"; return (' + calcExpr + ')')();
+    if (typeof res === 'number' && isFinite(res)) {
+      const rounded = Math.round(res * 100) / 100;
+      lastCalcVal = String(rounded);
+      calcExpr = String(rounded);
+      updateCalcScreen();
+    }
+  } catch { showToast('عملية حسابية غير صحيحة'); }
+}
+function useCalcResult() {
+  calcEval();
+  if (lastCalcVal) {
+    document.getElementById('txAmount').value = lastCalcVal;
+    closeCalc();
+    showToast('تم اعتماد الناتج في حقل المبلغ');
+  }
+}
+function fillAmountFromCalc() {
+  if (lastCalcVal) {
+    document.getElementById('txAmount').value = lastCalcVal;
+    showToast('تم إدراج ناتج الحاسبة');
+  } else {
+    openCalc();
+  }
+}
+
+function preparePrintReport(mode, clientName = '') {
+  const s = computeSummary();
+  let list = state.transactions;
+  let reportTitle = 'التقرير المحاسبي الموحد — جرد الصندوق والعهدة والمصاريف والسندات';
+
+  if (mode === 'pending') {
+    list = list.filter(t => t.status === 'pending');
+    reportTitle = 'تقرير السندات المعلّقة للصندوق الرئيسي';
+  } else if (mode === 'client' && clientName) {
+    list = list.filter(t => t.clientName === clientName);
+    reportTitle = `كشف حساب العميل: ${clientName}`;
+  } else if (mode === 'active_view') {
+    if (activeReportTab === 'expenses') {
+      list = list.filter(t => t.type === 'expense');
+      reportTitle = 'تقرير المصاريف الميدانية من العهدة';
+    } else if (activeReportTab === 'pending_settle') {
+      list = list.filter(t => t.status === 'pending');
+      reportTitle = 'تقرير تسوية السندات المعلّقة والصندوق الرئيسي';
+    } else if (activeReportTab === 'all_tx') {
+      list = getFilteredTransactions();
+      reportTitle = 'تقرير القيود والحركات المصفّى';
+    }
+  }
+
+  const listTotal = list.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+  const area = document.getElementById('printArea');
+  area.innerHTML = `
+    <div class="print-header">
+      <div>
+        <div class="print-title">${escapeHtml(reportTitle)}</div>
+        <div class="print-meta">النظام المحاسبي الميداني — رفيق المندوب وجرد الصندوق والعهدة (إجمالي التقرير: ${fmtNum(listTotal)} | عدد القيود: ${list.length})</div>
+      </div>
+      <div class="print-meta num">تاريخ الطباعة: ${new Date().toLocaleDateString('en-CA')}</div>
+    </div>
+    <div class="print-summary">
+      <div class="print-kpi"><div>إجمالي قبض العملاء (دائن)</div><div class="num">${fmtNum(s.totalCredit)}</div></div>
+      <div class="print-kpi"><div>سندات قبض معلّقة</div><div class="num">${fmtNum(s.pendingCredit)}</div></div>
+      <div class="print-kpi"><div>مصروفات ميدانية</div><div class="num">${fmtNum(s.totalExpense)}</div></div>
+      <div class="print-kpi"><div>صافي العهدة المتبقية</div><div class="num">${fmtNum(s.cashInCustody)}</div></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>التاريخ</th>
+          <th>النوع</th>
+          <th>العميل / البند</th>
+          <th>الخط / المنطقة</th>
+          <th>المرجع</th>
+          <th>المبلغ</th>
+          <th>الحالة</th>
+          <th>ملاحظات</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map((t, idx) => `
+          <tr>
+            <td class="num">${idx + 1}</td>
+            <td class="num">${escapeHtml(t.date)}</td>
+            <td>${t.type === 'client_credit' ? 'قبض عميل (دائن)' : t.type === 'client_debit' ? 'مديونية عميل' : t.type === 'expense' ? 'مصروف ميداني' : 'توريد للصندوق'}</td>
+            <td>${escapeHtml(t.clientName)}</td>
+            <td>${escapeHtml(getAreaForTx(t))}</td>
+            <td class="num">${escapeHtml(t.ref || '-')}</td>
+            <td class="num">${fmtNum(t.amount)}</td>
+            <td>${t.status === 'pending' ? 'معلّق' : 'مسوّى'}</td>
+            <td>${escapeHtml(t.notes || '-')}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+  window.print();
+}
+
+cancelEditOrReset();
+switchReportTab('all_tx');
+filterCommandCatalog();
+renderAllReports();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Remix رفيق المحاسبي الميداني",
+  "description": "نظام محاسبي ميداني قابل للتطوير لإدارة التحصيل النقدي، العهدة، المصاريف، أرصدة العملاء، والمطابقة الدورية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

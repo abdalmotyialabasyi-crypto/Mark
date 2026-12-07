@@ -1,0 +1,125 @@
+import { AccountingState } from '../types/accounting';
+
+export const CURRENT_SCHEMA_VERSION = 2;
+export const DEFAULT_PERIOD_ID = 'period_2026_12_03';
+
+export const DEFAULT_AREAS = ['صنعاء', 'ذمار', 'معبر', 'رداع', 'البيضاء', 'إب', 'ميداني'];
+
+export const DEFAULT_EXPENSE_CATEGORIES = [
+  'بنزين',
+  'أجور حمالة',
+  'تغيير زيت وصيانة',
+  'نقل وحوالات',
+  'مصاريف مطابقة',
+  'أخرى',
+];
+
+export const DEFAULT_CHANNELS = [
+  'نقد ميداني (عهدة)',
+  'صرافة الحجي',
+  'محفظة / تحويل',
+  'شيك / إيداع',
+];
+
+export function createSeedState0312(): AccountingState {
+  return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
+    lastSavedAt: new Date().toISOString(),
+    settings: {
+      entityName: 'رفيق المندوب — إدارة الصندوق والعهدة',
+      repName: 'المندوب الميداني',
+      currencySymbol: 'ر.ي',
+      defaultArea: 'ميداني',
+      areas: [...DEFAULT_AREAS],
+      expenseCategories: [...DEFAULT_EXPENSE_CATEGORIES],
+      channels: [...DEFAULT_CHANNELS],
+      activePeriodId: DEFAULT_PERIOD_ID,
+    },
+    periods: [
+      {
+        id: DEFAULT_PERIOD_ID,
+        name: 'جرد 03/12/2026',
+        startDate: '2026-12-03',
+        openingCustodyBalance: 0,
+        status: 'open',
+      },
+    ],
+    clients: [
+      { id: 'c_1', name: 'د عادل', area: 'ميداني' },
+      { id: 'c_2', name: 'د عادل الاندلس', area: 'ميداني' },
+      { id: 'c_3', name: 'د صلاح الحريزي', area: 'ميداني' },
+      { id: 'c_4', name: 'د رائد عليان', area: 'ميداني' },
+      { id: 'c_5', name: 'نجم الجزيرة', area: 'ميداني' },
+      { id: 'c_6', name: 'محلات ابو الخضر', area: 'ميداني' },
+      { id: 'c_7', name: 'صيدلية المنير', area: 'ميداني' },
+      { id: 'c_8', name: 'الشفاء دمبوس', area: 'ميداني' },
+      { id: 'c_9', name: 'محلات نجيم', area: 'ميداني' },
+      { id: 'c_10', name: 'خالد التعزي', area: 'ميداني' },
+      { id: 'c_11', name: 'المخزن المركزي رداع', area: 'رداع' },
+      { id: 'c_12', name: 'صيدلية المجتمع', area: 'ميداني' },
+      { id: 'c_13', name: 'د عائشة التبعي', area: 'ميداني' },
+      { id: 'c_14', name: 'د نديم الحسني', area: 'ميداني' },
+      { id: 'c_15', name: 'باوزير الصيدلية الاولى', area: 'ميداني' },
+      { id: 'c_16', name: 'بدور الغابري', area: 'ميداني' },
+      { id: 'c_17', name: 'ص مياس', area: 'ميداني' },
+      { id: 'c_18', name: 'زندال', area: 'ميداني' },
+      { id: 'c_19', name: 'القطريفي', area: 'ميداني' },
+      { id: 'c_20', name: 'صالح هاجر', area: 'ميداني' },
+      { id: 'c_21', name: 'محلات العامرية رداع', area: 'رداع' },
+      { id: 'c_22', name: 'مركز ابو الهيثم عفار', area: 'ميداني' },
+      { id: 'c_23', name: 'اليمن السعيد', area: 'ميداني' },
+      { id: 'c_24', name: 'تخزينة بيد الفروي صندوق البيضاء', area: 'البيضاء' },
+    ],
+    transactions: [
+      { id: 't_0312_1', date: '2026-12-03', type: 'client_credit', clientName: 'د عادل', amount: 10000, ref: 'جرد-03-12-1', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #1)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_2', date: '2026-12-03', type: 'client_credit', clientName: 'د عادل الاندلس', amount: 125000, ref: 'جرد-03-12-2', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #2)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_3', date: '2026-12-03', type: 'client_credit', clientName: 'د عادل الاندلس', amount: 200000, ref: 'جرد-03-12-3', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #3)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_4', date: '2026-12-03', type: 'client_credit', clientName: 'د صلاح الحريزي', amount: 15000, ref: 'جرد-03-12-4', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #4)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_5', date: '2026-12-03', type: 'client_credit', clientName: 'د رائد عليان', amount: 160000, ref: 'جرد-03-12-5', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #5)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_6', date: '2026-12-03', type: 'hq_settle', clientName: 'فاتورة نقدية كمال هامر', amount: 150000, ref: 'جرد-03-12-6', status: 'settled', notes: 'قناة توريد/حوالة في جرد 03/12/2026 (بند #6)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_7', date: '2026-12-03', type: 'client_credit', clientName: 'نجم الجزيرة', amount: 300000, ref: 'جرد-03-12-7', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #7)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_8', date: '2026-12-03', type: 'client_credit', clientName: 'محلات ابو الخضر', amount: 670000, ref: 'جرد-03-12-8', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #8)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_9', date: '2026-12-03', type: 'client_credit', clientName: 'صيدلية المنير', amount: 50000, ref: 'جرد-03-12-9', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #9)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_10', date: '2026-12-03', type: 'client_credit', clientName: 'الشفاء دمبوس', amount: 45000, ref: 'جرد-03-12-10', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #10)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_11', date: '2026-12-03', type: 'client_credit', clientName: 'محلات نجيم', amount: 150000, ref: 'جرد-03-12-11', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #11)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_12', date: '2026-12-03', type: 'client_credit', clientName: 'خالد التعزي', amount: 130730, ref: 'جرد-03-12-12', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #12)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_13', date: '2026-12-03', type: 'client_credit', clientName: 'المخزن المركزي رداع', amount: 100000, ref: 'جرد-03-12-13', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #13)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_14', date: '2026-12-03', type: 'client_credit', clientName: 'صيدلية المجتمع', amount: 25000, ref: 'جرد-03-12-14', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #14)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_15', date: '2026-12-03', type: 'hq_settle', clientName: 'صرافة الحجي', amount: 443000, ref: 'جرد-03-12-15', status: 'settled', notes: 'قناة توريد/حوالة في جرد 03/12/2026 (بند #15)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_16', date: '2026-12-03', type: 'client_credit', clientName: 'د عائشة التبعي', amount: 50000, ref: 'جرد-03-12-16', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #16)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_17', date: '2026-12-03', type: 'client_credit', clientName: 'د نديم الحسني', amount: 10000, ref: 'جرد-03-12-17', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #17)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_18', date: '2026-12-03', type: 'client_credit', clientName: 'باوزير الصيدلية الاولى', amount: 35000, ref: 'جرد-03-12-18', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #18)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_19', date: '2026-12-03', type: 'hq_settle', clientName: 'فاتورة نقدية الجلافز', amount: 102600, ref: 'جرد-03-12-19', status: 'settled', notes: 'قناة توريد/حوالة في جرد 03/12/2026 (بند #19)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_20', date: '2026-12-03', type: 'client_credit', clientName: 'بدور الغابري', amount: 50000, ref: 'جرد-03-12-20', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #20)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_21', date: '2026-12-03', type: 'client_credit', clientName: 'ص مياس', amount: 80000, ref: 'جرد-03-12-21', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #21)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_22', date: '2026-12-03', type: 'hq_settle', clientName: 'فلوسك', amount: 60000, ref: 'جرد-03-12-22', status: 'settled', notes: 'قناة توريد/حوالة في جرد 03/12/2026 (بند #22)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_23', date: '2026-12-03', type: 'hq_settle', clientName: 'جيب', amount: 90000, ref: 'جرد-03-12-23', status: 'settled', notes: 'قناة توريد/حوالة في جرد 03/12/2026 (بند #23)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_24', date: '2026-12-03', type: 'client_credit', clientName: 'زندال', amount: 2000000, ref: 'جرد-03-12-24', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #24)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_25', date: '2026-12-03', type: 'client_credit', clientName: 'القطريفي', amount: 9992000, ref: 'جرد-03-12-25', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #25)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_26', date: '2026-12-03', type: 'client_credit', clientName: 'صالح هاجر', amount: 499300, ref: 'جرد-03-12-26', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #26)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_27', date: '2026-12-03', type: 'expense', clientName: 'مصاريف شهر 10+11', amount: 1669110, ref: 'جرد-03-12-27', status: 'settled', notes: 'من جرد الصندوق 03/12/2026 (بند #27)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_28', date: '2026-12-03', type: 'client_credit', clientName: 'محلات العامرية رداع', amount: 361000, ref: 'جرد-03-12-28', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #28)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_29', date: '2026-12-03', type: 'client_credit', clientName: 'مركز ابو الهيثم عفار', amount: 20000, ref: 'جرد-03-12-29', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #29)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_30', date: '2026-12-03', type: 'hq_settle', clientName: 'نقدية', amount: 96000, ref: 'جرد-03-12-30', status: 'settled', notes: 'قناة توريد/حوالة في جرد 03/12/2026 (بند #30)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_31', date: '2026-12-03', type: 'expense', clientName: 'بترول البيضاء', amount: 28500, ref: 'جرد-03-12-31', status: 'settled', notes: 'من جرد الصندوق 03/12/2026 (بند #31)', periodId: DEFAULT_PERIOD_ID, area: 'البيضاء', category: 'بنزين' },
+      { id: 't_0312_32', date: '2026-12-03', type: 'expense', clientName: 'مصاريف مطابقة البيضاء عبدالحليم وعبدالمعطي', amount: 20000, ref: 'جرد-03-12-32', status: 'settled', notes: 'من جرد الصندوق 03/12/2026 (بند #32)', periodId: DEFAULT_PERIOD_ID, area: 'البيضاء', category: 'مصاريف مطابقة' },
+      { id: 't_0312_33', date: '2026-12-03', type: 'client_credit', clientName: 'د عادل الاندلس', amount: 50000, ref: 'جرد-03-12-33', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #33) (الاسم في الكشف: عادل الاندلس)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_34', date: '2026-12-03', type: 'client_credit', clientName: 'اليمن السعيد', amount: 14000, ref: 'جرد-03-12-34', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #34)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_35', date: '2026-12-03', type: 'client_credit', clientName: 'تخزينة بيد الفروي صندوق البيضاء', amount: 7000, ref: 'جرد-03-12-35', status: 'pending', notes: 'سند قبض / قيد عميل من جرد 03/12/2026 (بند #35)', periodId: DEFAULT_PERIOD_ID },
+      { id: 't_0312_36', date: '2026-12-03', type: 'expense', clientName: 'تعبئة بترول السبت', amount: 22800, ref: 'جرد-03-12-36', status: 'settled', notes: 'من جرد الصندوق 03/12/2026 (بند #36)', periodId: DEFAULT_PERIOD_ID, category: 'بنزين' },
+      { id: 't_0312_37', date: '2026-12-03', type: 'expense', clientName: 'مصاريف مطابقة انا وعبدالحليم', amount: 13000, ref: 'جرد-03-12-37', status: 'settled', notes: 'من جرد الصندوق 03/12/2026 (بند #37)', periodId: DEFAULT_PERIOD_ID, category: 'مصاريف مطابقة' },
+      { id: 't_0312_38', date: '2026-12-03', type: 'expense', clientName: 'شراء جاكت ل محاسب العودي', amount: 3000, ref: 'جرد-03-12-38', status: 'settled', notes: 'من جرد الصندوق 03/12/2026 (بند #38)', periodId: DEFAULT_PERIOD_ID, category: 'أخرى' },
+      { id: 't_0312_39', date: '2026-12-03', type: 'expense', clientName: 'قيمة فاتورة قمشات قدام', amount: 7500, ref: 'جرد-03-12-39', status: 'settled', notes: 'من جرد الصندوق 03/12/2026 (بند #39)', periodId: DEFAULT_PERIOD_ID, category: 'تغيير زيت وصيانة' },
+    ],
+    trash: [],
+    auditLog: [
+      {
+        id: 'aud_init_0312',
+        timestamp: '2026-12-03T08:00:00.000Z',
+        action: 'period',
+        targetLabel: 'جرد 03/12/2026',
+        details: 'تهيئة النظام المحاسبي ببيانات جرد الصندوق والعهدة المرجعي',
+      },
+    ],
+  };
+}
